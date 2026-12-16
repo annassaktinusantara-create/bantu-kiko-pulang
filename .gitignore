@@ -1,0 +1,12 @@
+# Hanya bagian web yang diunggah ke GitHub. Bahan produksi, dokumentasi skripsi,
+# video mentah, dan aset asli tetap di komputer peneliti.
+/produksi/
+/dokumentasi/
+/aset dasar/
+/uji/
+/assets/raw_video/
+/AGENTS.md
+/PROMPT_GPT.md
+/PROMPT_GEMINI.md
+/graphify-out/
+node_modules/

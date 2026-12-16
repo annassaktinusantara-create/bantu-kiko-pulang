@@ -1,0 +1,32 @@
+@font-face{font-family:Judul;src:url('../assets/fonts/lilita-one.woff2')}
+@font-face{font-family:Baca;src:url('../assets/fonts/nunito.woff2');font-weight:800}
+@font-face{font-family:Tombol;src:url('../assets/fonts/fredoka.woff2');font-weight:600}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+[hidden],#pesan:empty{display:none!important}
+body{margin:0;background:#122c2a;overflow:hidden;color:#43281c;font:800 40px Baca,sans-serif}
+#panggung{width:1920px;height:1080px;position:absolute;top:50%;left:50%;transform-origin:center;overflow:hidden;isolation:isolate;background:#143c33}
+#dunia,#film,#awal,#cerita,video{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+#dunia{background-size:100% 100%;background-position:center top;background-repeat:no-repeat}
+#awal{background:radial-gradient(ellipse 700px 700px at 24% 45%,#17251799,transparent),linear-gradient(90deg,#14251150,transparent 56%);text-align:center}
+h1{position:absolute;top:60px;left:30px;width:820px;margin:0;transform:rotate(-5deg) scale(.66);transform-origin:0 0;font:400 178px/.88 Judul;color:#fff8d8;-webkit-text-stroke:24px #502612;paint-order:stroke fill;filter:drop-shadow(0 14px 0 #45220e) drop-shadow(0 14px 10px #23150666)}
+h1 span,h1 strong{display:block;paint-order:stroke fill;letter-spacing:-4px}
+h1 span:first-child{font-size:133px;transform:rotate(-3deg)}
+h1 strong{font:400 306px/.85 Judul;letter-spacing:-9px;color:#ffbb30;text-shadow:0 10px #f48318}
+h1 span:last-child{transform:rotate(3deg)}
+button{display:inline-flex;justify-content:center;align-items:center;gap:18px;min-width:144px;height:144px;cursor:pointer;touch-action:manipulation;font:600 55px/1 Tombol,sans-serif;border:6px solid #472911;background:#fff8df;border-radius:58px;color:#482709;box-shadow:0 9px #49290e,inset 0 -9px #e8ceb0,inset 0 6px #fff;padding:0 40px 5px}
+button:active{translate:0 6px;box-shadow:0 3px #49290e}
+button:focus-visible{outline:9px solid white;outline-offset:8px}
+svg{width:66px;height:66px;flex:none}
+.kuning{background:#ffcc39;box-shadow:0 10px #512810,inset 0 -13px #ec8c12,inset 0 9px #ffed91}
+#play{position:absolute;left:60px;top:880px;width:420px;height:156px;border-radius:100px;font:400 76px Judul;letter-spacing:3px;gap:24px;padding-bottom:10px;filter:drop-shadow(0 9px 12px #45220e50)}
+#play svg{width:64px;height:64px}
+.actor{width:660px;height:520px;transform-origin:50% 94%;background:url('../assets/images/langkah.webp') no-repeat;left:0;top:0}
+.bayang{background:radial-gradient(ellipse,#43220caf,transparent 70%);height:65px;transform:translate(-50%,-50%)}
+#dunia img{filter:drop-shadow(0 5px 1px #4c30131f)}
+.hijau{color:white;background:#117262;box-shadow:0 9px #49290e,inset 0 -10px #095346,inset 0 6px #49a48b}
+dialog{position:absolute;margin:auto;background:#fff9e7;color:#43281c;border:7px solid #532e16;border-radius:64px;text-align:center;padding:56px;top:50%;transform:scale(var(--skala)) translateY(10%);transform-origin:center top}
+dialog::backdrop{background:#152c28a8}
+dialog h2{margin:0 0 44px;font-size:64px}
+dialog div{display:flex;gap:30px}
+.batang{position:absolute;inset:0;background:url(../assets/images/hutan.png) center/100% 100%;clip-path:polygon(45% 29%,55% 29%,54% 44%,55% 52%,57% 60%,64% 70%,64% 72%,35% 72%,35% 69%,41% 59%,44% 50%,45% 41%);visibility:hidden}
+dialog{max-width:none;max-height:none;top:64%;bottom:auto;left:50%;right:auto;margin:0;width:max-content;transform:translate(-50%,-30%) scale(var(--skala));transform-origin:center}

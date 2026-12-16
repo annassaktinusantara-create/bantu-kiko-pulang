@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bantu Kiko Pulang</title>
+<link rel="stylesheet" href="css/kiko.css">
+<link rel="stylesheet" href="css/gerak.css">
+</head>
+<body>
+<main id="panggung" aria-label="Bantu Kiko Pulang">
+  <div id="dunia" aria-hidden="true"><div id="pentas"></div></div>
+  <div id="film"></div>
+  <section id="awal">
+    <h1 aria-label="Bantu Kiko Pulang"><span>Bantu</span><strong>Kiko</strong><span>Pulang</span></h1>
+    <button id="play" class="kuning">PLAY</button>
+  </section>
+  <section id="cerita" hidden>
+    <div id="atas">
+      <div id="teks" aria-live="polite"></div>
+      <div id="titik" aria-hidden="true"></div>
+      <button id="ulangi" aria-label="Ulangi kalimat"></button>
+    </div>
+    <div id="pilih"></div>
+    <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="papan-menu"></button>
+    <button id="ulang" aria-label="Suara" aria-expanded="false" aria-controls="papan-suara"></button>
+    <div id="papan-suara" role="group" aria-label="Pengaturan suara" hidden>
+      <label class="geser"><input type="range" id="vol-cerita" min="0" max="100" step="10"><span>Cerita</span></label>
+      <label class="geser"><input type="range" id="vol-efek" min="0" max="100" step="10"><span>Efek</span></label>
+      <label class="geser"><input type="range" id="vol-latar" min="0" max="100" step="10"><span>Latar</span></label>
+    </div>
+    <nav id="papan-menu" aria-label="Menu" hidden>
+      <button id="buka-peta">Peta</button>
+      <button id="mundur">Kembali</button>
+      <button id="lanjut">Lanjut</button>
+      <button id="layar-menu">Layar penuh</button>
+      <button id="baru">Main baru</button>
+    </nav>
+  </section>
+  <button id="layar" aria-label="Layar penuh"></button>
+  <div id="tirai" aria-hidden="true"></div>
+  <div id="pesan" role="status"></div>
+  <dialog id="peta" aria-labelledby="judul-peta">
+    <h2 id="judul-peta">Peta</h2>
+    <div id="jalur"></div>
+    <button class="kuning" id="tutup-peta">Tutup</button>
+  </dialog>
+  <dialog id="konfirmasi">
+    <h2>Mulai dari awal?</h2>
+    <div><button id="batal">Kembali</button><button class="kuning" id="mulai">MAIN BARU</button></div>
+  </dialog>
+</main>
+<script src="story.js"></script><script src="js/klip.js"></script><script src="js/sfx.js"></script><script src="js/kiko.js"></script><script src="js/alur.js"></script><script src="js/menu.js"></script><script src="js/suara.js"></script>
+</body></html>
