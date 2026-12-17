@@ -162,7 +162,7 @@ $('layar').onclick=$('layar-menu').onclick=async()=>{try{if(document.fullscreenE
 document.onfullscreenchange=()=>{
  const on=!!document.fullscreenElement
  $('layar').innerHTML=svg(on?'kecil':'layar')
- $('layar-menu').replaceChildren();$('layar-menu').insertAdjacentHTML('afterbegin',svg(on?'kecil':'layar')+(on?'Keluar layar penuh':'Layar penuh'))
+ $('layar-menu').replaceChildren();$('layar-menu').insertAdjacentHTML('afterbegin',svg(on?'kecil':'layar')+(on?'Layar kecil':'Layar penuh'));$('layar-menu').setAttribute('aria-label',on?'Keluar dari layar penuh':'Layar penuh')
  $('layar').setAttribute('aria-label',on?'Keluar dari layar penuh':'Layar penuh')
  resize()
 }
