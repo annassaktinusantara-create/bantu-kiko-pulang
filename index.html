@@ -6,6 +6,8 @@
 <title>Bantu Kiko Pulang</title>
 <link rel="stylesheet" href="css/kiko.css">
 <link rel="stylesheet" href="css/gerak.css">
+<link rel="stylesheet" href="css/peta.css">
+<link rel="stylesheet" href="css/muat.css">
 </head>
 <body>
 <main id="panggung" aria-label="Bantu Kiko Pulang">
@@ -41,7 +43,7 @@
   <div id="tirai" aria-hidden="true"></div>
   <div id="pesan" role="status"></div>
   <dialog id="peta" aria-labelledby="judul-peta">
-    <h2 id="judul-peta">Peta</h2>
+    <h2 id="judul-peta">Peta <span id="lencana-peta" role="img"></span></h2>
     <div id="jalur"></div>
     <button class="kuning" id="tutup-peta">Tutup</button>
   </dialog>
@@ -49,8 +51,13 @@
     <h2>Mulai dari awal?</h2>
     <div><button id="batal">Kembali</button><button class="kuning" id="mulai">MAIN BARU</button></div>
   </dialog>
+  <section id="muat" aria-label="Memuat Bantu Kiko Pulang">
+    <p class="judul-muat" aria-hidden="true">Bantu <strong>Kiko</strong> Pulang</p>
+    <img class="peluk" src="assets/images/kiko-ibu.webp" alt="Kiko dan Ibu berpelukan">
+    <div id="muat-bar" role="progressbar" aria-label="Memuat" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="muat-isi"></div><img src="assets/images/kepala/kiko.webp" alt=""></div>
+  </section>
 </main>
 <script src="story.js"></script><script src="js/klip.js"></script><script src="js/sfx.js"></script><script src="js/kiko.js"></script><script src="js/adegan3.js"></script>
   <script src="js/adegan4.js"></script>
-  <script src="js/adegan5.js"></script><script src="js/adegan6.js"></script><script src="js/alur.js"></script><script src="js/menu.js"></script><script src="js/suara.js"></script>
+  <script src="js/adegan5.js"></script><script src="js/adegan6.js"></script><script src="js/alur.js"></script><script src="js/menu.js"></script><script src="js/peta.js"></script><script src="js/suara.js"></script><script src="js/muat.js"></script>
 </body></html>

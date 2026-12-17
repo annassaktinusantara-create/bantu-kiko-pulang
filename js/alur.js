@@ -122,12 +122,14 @@ let shownPlace=''
 function showScene(back=false){
  const seq=++session,home=id===STORY.awal,place=home?'':placeOf(id)
  const cut=!home&&shownPlace&&place!==shownPlace?'gelap':'sekilas'
- stop();stage.classList.add(cut);if(cut==='gelap')sfx('swoosh',.45)
+ stop();sfxStopAll();stage.classList.add(cut);if(cut==='gelap')sfx('swoosh',.45)
  setTimeout(()=>{if(seq===session){shownPlace=place;draw(seq,home,back)}},home?0:cut==='gelap'?700:220)
 }
 function draw(seq,home,back){
  const a=scenes[id]
  illustrate(id)
+ // Tempat yang dibuka dicatat untuk peta (peta.js, dimuat setelah berkas ini).
+ if(typeof rememberPlace==='function')rememberPlace(id)
  stage.classList.remove('gelap','sekilas','memilih')
  $('film').querySelector('video')?.pause();$('film').replaceChildren()
  ambience(home?'':placeOf(id))
@@ -154,7 +156,7 @@ $('ulangi').onclick=()=>showLine()
 $('lanjut').onclick=()=>{stop();next()}
 $('baru').onclick=()=>{stop();$('konfirmasi').showModal()}
 $('batal').onclick=()=>{$('konfirmasi').close();if(!stage.classList.contains('memilih'))read()}
-$('mulai').onclick=()=>{$('konfirmasi').close();trail=[];id=STORY.awal;line=0;leaving=false;showScene()}
+$('mulai').onclick=()=>{$('konfirmasi').close();forgetPlaces();trail=[];id=STORY.awal;line=0;leaving=false;showScene()}
 $('layar').onclick=$('layar-menu').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{notice('Layar penuh tidak tersedia.')}}
 document.onfullscreenchange=()=>{
  const on=!!document.fullscreenElement

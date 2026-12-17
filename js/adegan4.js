@@ -9,7 +9,7 @@ const KURA_X=700,KURA_JAUH=2300
 function turtleLook(awake){
  const c=cast.kurakura;if(!c||!!c.awake===awake)return
  const old=c.obj,o=sprite(awake?'kuramelek':'kurakura',c.x,c.feet,c.s,c.flip)
- o.el.className=old.el.className.replace(' keluar','');o.el.style.visibility=old.el.style.visibility
+ o.el.className=old.el.className.replace(' keluar','').replace(' putar','');o.el.style.visibility=old.el.style.visibility
  old.el.before(o.el);drop(old,true);c.obj=o;c.awake=awake
 }
 function kuraAway(){

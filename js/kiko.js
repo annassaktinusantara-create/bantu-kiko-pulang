@@ -73,9 +73,12 @@ let kiko=null
 // opt.hold: berhenti di gambar terakhir; opt.done: dipanggil saat gerak sekali selesai (ganti kembali ke rest).
 function kikoDo(state,opt={}){
  if(!kiko||kiko.walking)return
- drop(kiko.obj,true)
  const loop=GERAK[state].loop,me=kiko,seq=me.seq
  if(loop)me.rest=state
+ // Gerak berulang yang sedang berjalan tidak dimulai ulang saat kalimat berganti (tidak tersentak ke frame awal).
+ const at=[state,me.x,me.feet,me.s,me.flip].join()
+ if(loop&&!opt.hold&&me.obj?.at===at&&me.obj.el?.isConnected)return
+ drop(me.obj,true)
  // Bila kalimat berganti saat gerak sekali masih berjalan, rangkaian lama dibatalkan,
  // tetapi Kiko tetap kembali ke gerak diam agar tidak membeku di gambar terakhir.
  let obj=null
@@ -84,7 +87,7 @@ function kikoDo(state,opt={}){
   if(me.seq===seq){if(opt.done)opt.done();else kikoDo(me.rest)}
   else if(me.obj===obj)kikoDo(me.rest)
  }
- obj=me.obj=sprite(state,me.x,me.feet,me.s,me.flip,end,opt.hold)
+ obj=me.obj=sprite(state,me.x,me.feet,me.s,me.flip,end,opt.hold);obj.at=at
 }
 // Kiko berpindah tempat di dalam adegan, lalu done (atau kembali ke rest).
 function kikoWalkTo(to,done){

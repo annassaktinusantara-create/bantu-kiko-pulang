@@ -1,7 +1,9 @@
 'use strict'
-// Adegan 6 (desa) memakai video Gemini "adegan terakhir (gabungan 10-11)" yang dibuat tembus pandang
-// (assets/video/06-ibu.webm, dibuat oleh dokumentasi/kerja/video-ibu.cjs). Videonya berisi dua bagian:
-// Ibu memasang poster (0-13 dtk) dan Ibu bertemu lalu memeluk Kiko (13-30 dtk).
+// Adegan 6 (desa) memakai video Gemini yang dibuat tembus pandang (assets/video/06-ibu.webm, dibuat oleh
+// dokumentasi/kerja/video-ibu.py). Videonya 26 dtk: 15 dtk video menempel poster diambil utuh,
+// lalu disambung 11 dtk terakhir video pelukan. Ibu menempel poster "DI CARI KIKO" (0-13 dtk),
+// turun ke empat kaki dan diam (13,6 dtk), menoleh (13,6-15,5 dtk), lalu bertemu dan memeluk Kiko (16-26 dtk).
+// Tulisan dan gambar poster sudah ada di dalam video, jadi tidak ada lagi tulisan HTML di atas poster.
 // Setiap kalimat memutar rentang videonya sendiri, sehingga Lanjut, Kembali, dan Ulangi tetap konsisten.
 // Jika peramban tidak bisa memutar WebM tembus pandang, adegan memakai gambar Ibu diam seperti sebelumnya.
 const ibuClip=document.createElement('video')
@@ -10,22 +12,29 @@ ibuClip.src='assets/video/06-ibu.webm'
 const VIDEO_IBU=!!ibuClip.canPlayType('video/webm; codecs="vp9"')
 // Letak video di dunia desa: skala .85 dari 1280x720, kaki Ibu di y 575 (dunia), poster di dinding rumah.
 const DESA={left:821,top:28,s:.85},KAKI_DESA=575,KIKO_DESA=.64
-// Titik Kiko berdiri sebelum digantikan Kiko di dalam video (tengah kaki Kiko video pada detik 20).
+// Titik Kiko berdiri sebelum digantikan Kiko di dalam video (tengah kaki Kiko video pada detik 16).
 const TEMU_X=DESA.left+400*DESA.s
-let ibuLoop=null
-// Memutar video dari detik "from" (null = lanjut dari posisi sekarang), lalu mengulang rentang "loop".
+// Ibu menempel poster sekali, lalu menunggu diam di DIAM dengan keempat kaki di tanah sampai kalimat 4.
+// Di kalimat 4 Ibu menoleh mencari suara tawa, lalu diam lagi di TOLEH. KIKO_MUNCUL: Kiko video mulai tampak.
+const DIAM=13.63,TOLEH=15.5,KIKO_MUNCUL=16
+let ibuLoop=null,ibuStop=null
+// Memutar video dari detik "from" (null = lanjut dari posisi sekarang). "loop" berupa rentang [awal, akhir]
+// yang diulang, atau satu angka: detik video berhenti dan diam.
 function ibuPlay(from,loop){
  if(from!=null)ibuClip.currentTime=from
- ibuLoop=loop;ibuClip.play().catch(()=>{})
+ ibuLoop=Array.isArray(loop)?loop:null;ibuStop=Array.isArray(loop)?null:loop
+ if(ibuStop!=null&&ibuClip.currentTime>=ibuStop-.03){ibuClip.pause();return}
+ ibuClip.play().catch(()=>{});watchStop()
 }
-ibuClip.ontimeupdate=()=>{if(ibuLoop&&ibuClip.currentTime>=ibuLoop[1])ibuClip.currentTime=ibuLoop[0]}
+function stopAt(t){if(ibuStop!=null&&t>=ibuStop-.03){ibuClip.pause();ibuClip.currentTime=ibuStop;return true}}
+// Diperiksa setiap frame agar video berhenti tepat di DIAM, tidak terlambat sampai gerak berikutnya.
+function watchStop(){ibuClip.requestVideoFrameCallback?.((now,m)=>{if(ibuStop!=null&&!stopAt(m.mediaTime))watchStop()})}
+ibuClip.ontimeupdate=()=>{if(stopAt(ibuClip.currentTime))return;if(ibuLoop&&ibuClip.currentTime>=ibuLoop[1])ibuClip.currentTime=ibuLoop[0]}
 // Jika kalimat diulang atau dilompati, video dipindah ke awal rentang kalimat itu.
 function ibuAt(lo,hi,start,loop){
  const t=ibuClip.currentTime
  ibuPlay(t<lo||t>hi?start:null,loop)
 }
-// Gambar jelek Kiko sudah ditempel di dalam video (video-ibu.py); tulisan "DI CARI KIKO" tetap HTML di atas kertas.
-function posterShow(show){document.querySelector('.poster-video')?.classList.toggle('tampak',show)}
 // Kiko web dimunculkan lagi bila kalimat sebelum pelukan dibuka setelah Kiko video tampil.
 function kikoBack(x,rest='dengar'){
  if(kiko&&(kiko.obj||kiko.walking))return
@@ -34,7 +43,6 @@ function kikoBack(x,rest='dengar'){
 function kikoHide(){if(kiko){cancelAnimationFrame(anim);drop(kiko.obj);kiko.shade?.remove();kiko=null}}
 function line6(n,kikoRest,before){
  if(!VIDEO_IBU)return
- if(n>=2)posterShow(true);else if(n===0)posterShow(false)
  if(n<6)kikoBack(n===5?TEMU_X:520,kikoRest)
  before?.()
 }
@@ -43,45 +51,39 @@ SETUP['06']=()=>{
  if(!VIDEO_IBU){desaStill();return}
  element('bayang',1560,KAKI_DESA+4,430)
  ibuClip.style.left=DESA.left+'px';ibuClip.style.top=DESA.top+'px';ibuClip.width=1280*DESA.s
- world.append(ibuClip);ibuPlay(0,[6.5,12.8]);cast.ibu={}
- const p=element('poster-video',DESA.left+222*DESA.s,DESA.top+124*DESA.s)
- p.innerHTML='DI CARI<br>KIKO'
- setTimeout(()=>sfx('kertas',.5),900)
+ world.append(ibuClip);ibuPlay(0,DIAM);cast.ibu={}
+ // Bunyi kertas saat poster menyentuh dinding (detik 1,8 video).
+ sfxLater(1800,'kertas',.5)
  kikoEnter(-200,520,KAKI_DESA,KIKO_DESA,3)
 }
-// Tulisan poster baru muncul setelah kertas selesai ditempel di dinding (detik 6,5 video).
-function posterWhenStuck(){
- if(ibuClip.currentTime>=6.5)return posterShow(true)
- const my=cue;const t=setInterval(()=>{if(my!==cue)return clearInterval(t);if(ibuClip.currentTime>=6.5){clearInterval(t);posterShow(true);sfx('kertas',.4)}},200)
-}
-// Poster bergoyang sebentar agar mata anak tertuju pada gambar Kiko berkumis miring.
-function posterWiggle(){const p=document.querySelector('.poster-video');if(!p)return;p.classList.remove('goyang');void p.offsetWidth;p.classList.add('goyang')}
-// Kiko web memudar tepat saat Kiko di video muncul (detik 20), lalu pelukan diulang lembut.
-function hugStart(from=20){posterShow(true);if(kiko){cancelAnimationFrame(anim);drop(kiko.obj,true);kiko.shade?.remove();kiko=null}ibuPlay(from,[25,29.5])}
+// Kiko web memudar tepat saat Kiko di video muncul, lalu pelukan diulang pada rentang 20,33–23,75 dtk:
+// dua frame itu paling mirip (selisih 1,8 dari 255), jadi sambungan ulangnya tidak tersentak.
+const PELUK=[20.33,23.75]
+function hugStart(from=KIKO_MUNCUL){if(kiko){cancelAnimationFrame(anim);drop(kiko.obj,true);kiko.shade?.remove();kiko=null}ibuPlay(from,PELUK)}
 REAKSI['06']={
- 0:()=>{cueReset();if(!VIDEO_IBU)return kikoDo('kaget');line6(0,'menangis',()=>ibuAt(0,6.5,0,[6.5,12.8]));kikoDo('kaget')},
- // "Ibu sedang menempel poster": tulisan muncul begitu kertas menempel, sebelum kalimat "Tulisannya ...".
- 1:()=>{cueReset();line6(1,'dengar',()=>ibuAt(0,6.5,2.5,[6.5,12.8]));posterShow(false);if(VIDEO_IBU)posterWhenStuck();kikoDo('dengar')},
- // "Tulisannya Dicari Kiko": Kiko menatap poster; di akhir kalimat poster bergoyang (gambar kumis miring).
- 2:()=>{cueReset();line6(2,'tatap',()=>ibuAt(5,13,6.5,[6.5,12.8]));kikoDo('tatap',{hold:true});cueAfter(2200,posterWiggle)},
+ 0:()=>{cueReset();if(!VIDEO_IBU)return kikoDo('kaget');line6(0,'menangis',()=>ibuAt(0,DIAM+.05,0,DIAM));kikoDo('kaget')},
+ // "Ibu sedang menempel poster": Kiko menoleh ke arah Ibu dan diam memandang (bukan gerak "dengar" yang dipakai lagi di kalimat 3).
+ 1:()=>{cueReset();line6(1,'menangis',()=>ibuAt(0,DIAM+.05,2.5,DIAM));kikoDo('menoleh',{hold:true})},
+ // "Tulisannya Dicari Kiko": Kiko menatap poster.
+ 2:()=>{cueReset();line6(2,'tatap',()=>ibuAt(5,DIAM+.05,6.5,DIAM));kikoDo('tatap',{hold:true})},
  // "Kok kumisku miring, Bu?": Kiko bertanya, lalu mulai terkikik sebelum kalimat "Kiko pun tertawa".
- 3:()=>{cueReset();line6(3,'dengar',()=>ibuAt(5,13,6.5,[6.5,12.8]));kikoDo('dengar');cueAfter(2300,()=>{if(kiko&&!kiko.walking){kiko.rest='tertawa';kikoDo('tertawa')}})},
- // "Kiko pun tertawa": tertawa; di akhir kalimat Ibu mulai turun dan menoleh mencari suara tawa.
- 4:()=>{cueReset();line6(4,'tertawa',()=>ibuAt(5,13,6.5,[6.5,12.8]));kikoDo('tertawa');if(VIDEO_IBU)cueAfter(2000,()=>ibuPlay(13,[14,19.6]))},
+ 3:()=>{cueReset();line6(3,'dengar',()=>ibuAt(5,DIAM+.05,6.5,DIAM));kikoDo('dengar');cueAfter(2300,()=>{if(kiko&&!kiko.walking){kiko.rest='tertawa';kikoDo('tertawa')}})},
+ // "Kiko pun tertawa": tawa dari kalimat 3 berlanjut tanpa mulai ulang; Ibu menoleh mencari suara tawa, lalu diam.
+ 4:()=>{cueReset();line6(4,'tertawa',()=>ibuAt(5,TOLEH+.05,DIAM,DIAM));kikoDo('tertawa');if(VIDEO_IBU)cueAfter(2000,()=>ibuPlay(null,TOLEH))},
  // "Ibu, aku di sini!": Kiko berlari ke Ibu; begitu sampai, Kiko video menggantikannya dan pelukan dimulai
  // (sebelum kalimat "Ibu memeluk Kiko erat-erat").
  5:()=>{
   cueReset();if(!VIDEO_IBU)return
-  line6(5,'tatap',()=>ibuAt(12.5,19.6,14,[14,19.6]))
+  line6(5,'tatap',()=>ibuAt(DIAM,TOLEH+.05,DIAM,TOLEH))
   kikoWalkTo(TEMU_X,()=>{kiko.rest='tatap';kikoDo('tatap',{hold:true});cueAfter(500,hugStart)})
  },
- 6:()=>{cueReset();if(!VIDEO_IBU)return hugStill();if(kiko||ibuClip.currentTime<20)hugStart()},
- 7:()=>{cueReset();if(!VIDEO_IBU)return;if(kiko||ibuClip.currentTime<20)hugStart(25)},
- 8:()=>{cueReset();if(!VIDEO_IBU)return;if(kiko||ibuClip.currentTime<20)hugStart(25)}
+ 6:()=>{cueReset();if(!VIDEO_IBU)return hugStill();if(kiko||ibuClip.currentTime<KIKO_MUNCUL)hugStart()},
+ 7:()=>{cueReset();if(!VIDEO_IBU)return;if(kiko||ibuClip.currentTime<KIKO_MUNCUL)hugStart(PELUK[0])},
+ 8:()=>{cueReset();if(!VIDEO_IBU)return;if(kiko||ibuClip.currentTime<KIKO_MUNCUL)hugStart(PELUK[0])}
 }
 // Cadangan tanpa video: Ibu diam di depan rumah, poster di dinding, Kiko berjalan ke pelukan Ibu.
 function desaStill(){
- element('poster',1030,175).innerHTML='DI CARI<br>KIKO';setTimeout(()=>sfx('kertas',.5),900)
+ element('poster',1030,175).innerHTML='DI CARI<br>KIKO';sfxLater(900,'kertas',.5)
  element('bayang',1552,664,428);ibu.width=701;ibu.className='idle napas'
  ibu.style.left=(1552-350)+'px';ibu.style.top=(669-701*.844)+'px';world.append(ibu)
  kikoEnter(-200,685,681,.82,3.6)
