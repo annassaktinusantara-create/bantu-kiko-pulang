@@ -74,7 +74,9 @@ function next(){
  const a=scenes[id]
  if(line<a.kalimat.length-1){trail.push([id,line]);line++;showLine();return}
  const options=Object.entries(a.pilihan||{})
- if(options.length>1||id==='06-desa')showChoices(options)
+ // Adegan 1 berakhir dengan ajakan, jadi anak menjawab sendiri lewat papan MAU!.
+ if(options.length>1||id==='06-desa'||id===scenes[STORY.awal].pilihan.PLAY)showChoices(options)
+ else if(KETUK[id])showChoices([[KETUK[id],a.berikutnya]])
  else leave(1,a.berikutnya||options[0]?.[1])
 }
 // Kiko berjalan keluar ke arah tujuan sebelum adegan berganti.
@@ -82,7 +84,8 @@ function leave(dx,dest){
  if(leaving)return
  leaving=true;stop();stage.classList.remove('memilih')
  if(id==='06-desa'){go(dest);return}
- kikoExit(dx||1,()=>go(dest))
+ if(KELUAR[dest])KELUAR[dest](()=>go(dest))
+ else kikoExit(dx||1,()=>go(dest))
 }
 function go(dest){
  stop();leaving=false

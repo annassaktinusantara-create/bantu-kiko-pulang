@@ -7,7 +7,8 @@ function openMenu(){
  $('menu').setAttribute('aria-expanded','true');$('menu').innerHTML=svg('tutup')
 }
 function closeMenu(){
- closeSound()
+ // Panel suara (suara.js) bisa belum termuat saat layar pertama digambar.
+ if(typeof closeSound==='function')closeSound()
  menuBoard.hidden=true;stage.classList.remove('menu-buka')
  $('menu').setAttribute('aria-expanded','false');$('menu').innerHTML=svg('menu')
 }

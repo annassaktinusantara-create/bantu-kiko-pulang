@@ -89,6 +89,8 @@ function kikoDo(state,opt={}){
 // Kiko berpindah tempat di dalam adegan, lalu done (atau kembali ke rest).
 function kikoWalkTo(to,done){
  const me=kiko;if(!me||me.walking)return
+ // Sudah di tujuan (mis. saat Ulangi): tidak perlu berjalan di tempat.
+ if(Math.abs(to-me.x)<5){if(done)done();else kikoDo(me.rest);return}
  const seq=me.seq;drop(me.obj,true);me.obj=null;me.shade?.remove();me.walking=true
  walk(me.x,to,me.feet,me.s,Math.max(.4,Math.abs(to-me.x)/290),()=>{
   if(kiko!==me)return
@@ -168,16 +170,17 @@ function friendDo(name,state,back){
  const c=cast[name];if(!c)return
  drop(c.obj);c.obj=sprite(state,c.x,c.feet,c.s,c.flip,back?()=>friendDo(name,back):null)
 }
-function bubbles(){sfx('gelembung',.5);for(let i=0;i<4;i++){const b=element('buih',1260+60*i,420,52+i*20);b.style.height=b.style.width;b.style.animationDelay=(-i*.9)+'s'}}
 // Kiko terbang melengkung dari punggung kuda nil ke seberang sungai.
+// flying menyimpan sprite yang sedang terbang agar bisa dihapus bila kalimat diulang di tengah jalan.
+let flying=null
 function fly(x0,y0,x1,y1,s,seconds,done){
- drop(kiko?.obj);kiko=null
- const fl=sprite('terlempar',x0,y0,s),start=performance.now(),m=GERAK.terlempar
+ drop(kiko?.obj);kiko=null;if(flying)drop(flying)
+ const fl=flying=sprite('terlempar',x0,y0,s),start=performance.now(),m=GERAK.terlempar
  sfx('peluit',.5)
  function frame(now){
   const t=Math.min(1,(now-start)/(1000*seconds)),x=x0+(x1-x0)*t,y=y0+(y1-y0)*t-420*Math.sin(Math.PI*t)
   fl.el.style.left=(x-m.ax*fl.s)+'px';fl.el.style.top=(y-m.ay*fl.s)+'px';fl.el.style.rotate=(t*360)+'deg'
-  if(t<1)anim=requestAnimationFrame(frame);else{drop(fl);sfx('mendarat',.7);done()}
+  if(t<1)anim=requestAnimationFrame(frame);else{drop(fl);flying=null;sfx('mendarat',.7);done()}
  }
  anim=requestAnimationFrame(frame)
 }
@@ -195,17 +198,6 @@ const SETUP={
   kikoEnter(-200,900,683,.88,4)
   for(let i=0;i<5;i++){const f=element('jejak',1130+i*120,540-i*24,150-i*16);f.innerHTML=svg('jejak');f.style.animationDelay=(i*.3)+'s'}
  },
- '03a':()=>{kikoEnter(-200,680,680,.81,3);friend('bebek',1298,668,.86,true)},
- '03b':()=>{kikoEnter(-200,699,680,.84,3);friend('bubu',1300,660,.8)},
- '04':()=>{kikoEnter(-120,236,461,.48,2);friend('kurakura',834,649,1.02);element('batu',1320,506)},
- '05a':()=>{friend('kurakura',951,692,1.18);kiko={x:900,feet:430,s:.62,flip:false,rest:'menangis'};kikoDo('menangis')},
- '05b':()=>{friend('kudanil',774,697,1.25);kiko={x:690,feet:300,s:.5,flip:false,rest:'menangis'};kikoDo('menangis')},
- '06':()=>{
-  element('poster',1030,175).innerHTML='DI CARI<br>KIKO';setTimeout(()=>sfx('kertas',.5),900)
-  element('bayang',1552,664,428);ibu.width=701;ibu.className='idle napas'
-  ibu.style.left=(1552-350)+'px';ibu.style.top=(669-701*.844)+'px';world.append(ibu)
-  kikoEnter(-200,685,681,.82,3.6)
- }
 }
 // Adegan 1: bayangan Ibu muncul samar di samping Kiko lalu memudar ("Tadi, Ibu ada di sini").
 function memory(){
@@ -225,11 +217,6 @@ function rustle(sound){
  b.classList.remove('goyang');void b.offsetWidth;b.classList.add('goyang');sfx('semak',.6)
  if(sound){meow();for(let i=0;i<3;i++){const g=element('gema',400,470,90+i*40);g.style.height=g.style.width;g.style.animationDelay=(i*.3)+'s';g.onanimationend=()=>g.remove()}}
 }
-const hug=()=>{
- const k=kiko;if(!k||k.walking)return
- drop(k.obj);k.shade?.remove();kiko=null
- walk(k.x,1260,k.feet,k.s,1.1,()=>{kiko={x:1260,feet:k.feet,s:k.s,flip:false,rest:'tertawa',standing:true};kikoDo('tertawa')})
-}
 // Reaksi tokoh menurut kalimat yang sedang dibaca.
 const REAKSI={
  '01':{
@@ -247,14 +234,7 @@ const REAKSI={
   4:()=>{rustle(false);kiko.flip=true;kikoDo('kaget',{done:()=>kikoDo('menoleh',{hold:true})})},
   5:()=>{rustle(true);kiko.flip=true;kikoDo('dengar',{hold:true})},
   6:()=>kikoWalkTo(900,()=>{kiko.flip=true;kikoDo('menoleh',{done:()=>{kiko.flip=false;kikoDo('menoleh',{hold:true})}})})
- },
- '03a':{1:()=>kikoDo('kaget'),2:()=>kikoDo('dengar'),5:()=>kikoDo('tertawa'),6:()=>kikoDo('dengar')},
- '03b':{2:()=>{meow();kikoDo('kaget')},3:()=>kikoDo('dengar'),4:()=>kikoDo('tertawa'),5:()=>kikoDo('dengar')},
- '04':{2:()=>kikoDo('dengar'),4:()=>kikoDo('kaget'),6:()=>kikoDo('dengar')},
- '05a':{2:()=>{kikoDo('kaget');bubbles()},3:()=>kikoDo('dengar'),5:()=>kikoDo('tertawa')},
- '05b':{1:()=>kikoDo('kaget'),2:()=>kikoDo('kaget'),4:()=>friendDo('kudanil','bersin','kudanil'),
-  5:()=>{if(kiko)fly(kiko.x,kiko.feet,1737,462,kiko.s,1.3,()=>{kiko={x:1737,feet:462,s:.62,flip:true,rest:'tertawa',standing:true};kikoDo('tertawa')})}},
- '06':{0:()=>kikoDo('kaget'),2:()=>kikoDo('dengar'),3:()=>kikoDo('dengar'),4:()=>kikoDo('tertawa'),6:hug}
+ }
 }
 function illustrate(id){
  const code=id.split('-')[0],home=id===STORY.awal,place=placeOf(id)
@@ -274,12 +254,17 @@ function react(id,line){
  if(kiko){kiko.seq=(kiko.seq||0)+1;kiko.pending=null}
  // Kalimat tanpa reaksi melepas pose tahan (hold) agar Kiko kembali bergerak diam.
  if(!fn){if(kiko&&!kiko.walking&&kiko.obj?.hold)kikoDo(kiko.rest);return}
- if(kiko?.walking)kiko.pending=fn;else if(kiko||cast.kudanil)fn()
+ if(kiko?.walking)kiko.pending=fn;else if(kiko||cast.kudanil||cast.ibu)fn()
 }
+// Adegan tanpa cabang yang tetap menunggu ketukan anak sebelum pindah (label papan).
+const KETUK={'03a-bebek':'Ke sungai!','03b-bubu':'Ke sungai!'}
 // Papan pilihan di dalam adegan (koordinat layar, titik tengah atas), urut sesuai story.js.
 const PAPAN={
+ '01-di-bawah-pohon':[[1560,600]],
  '02-hilang':[[1500,600],[400,600]],
- '04-sungai':[[780,600],[1420,600]],
+ '03a-bebek':[[1680,600]],
+ '03b-bubu':[[1640,600]],
+ '04-sungai':[[700,900],[1420,900]],
  '06-desa':[[960,640]]
 }
 const images=[ibu,...[...places.map(n=>n+'.png'),'langkah.webp','poster-kiko.png',...Object.keys(GERAK).map(n=>'gerak/'+n+'.webp')].map(file=>{

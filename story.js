@@ -62,7 +62,7 @@ window.STORY = {
       "pujian": "Terima kasih sudah datang!",
       "cobaLagi": "Ayo bantu Kiko lagi.",
       "pilihan": {
-        "LANJUT": "02-hilang"
+        "MAU!": "02-hilang"
       },
       "tantangan": null,
       "bingkaiDiam": 0
