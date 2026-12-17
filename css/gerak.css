@@ -165,7 +165,7 @@
 @keyframes timbul-nil { from { translate: 0 150px; } }
 /* Adegan 6: video Ibu tembus pandang dan tulisan poster di atas kertas kosong dalam video. */
 #pentas video.ibu-video { inset: auto; width: 1088px; height: 612px; overflow: visible; }
-.poster-video { position: absolute; width: 212px; height: 360px; background: url(../assets/images/poster-kiko.png) center/100% 100% no-repeat; font: 400 44px/.95 Judul; padding-top: 22px; text-align: center; color: #43281c; opacity: 0; transition: opacity .8s; }
+.poster-video { position: absolute; width: 226px; height: 358px; transform-origin: 0 50%; transform: perspective(600px) rotateY(-20deg); font: 400 46px/.95 Judul; padding-top: 34px; text-align: center; color: #43281c; opacity: 0; transition: opacity .8s; }
 .poster-video.tampak { opacity: 1; }
 /* Adegan 5a: gelembung dengkur ke kiri dari mulut kura-kura, dan huruf z kantuk. */
 .buih.kiri { animation-name: buih-kiri; }
@@ -179,3 +179,5 @@
 .zzz.pulas b:nth-child(3) { animation-delay: 1.46s; }
 @keyframes zzz { 0% { opacity: 0; translate: 0 0; } 20% { opacity: 1; } 100% { opacity: 0; translate: -90px -170px; } }
 .batu.goyah { transform-origin: 50% 100%; animation: goyah .5s ease-in-out 3; }
+.poster-video.goyang { animation: poster-goyang .45s ease-in-out 3; }
+@keyframes poster-goyang { 50% { rotate: 3deg; } }
