@@ -96,8 +96,9 @@ function showChoices(options){
  const box=$('pilih');box.replaceChildren();sfx('ding',.35)
  options.forEach(([label,dest],i)=>{
   const b=document.createElement('button'),[x,y]=PAPAN[id]?.[i]||[960,640]
-  b.className='papan '+(i?'hijau':'kuning');b.style.left=x+'px';b.style.top=y+'px'
-  b.innerHTML='<span>'+label+svg(label==='Ikut jejak'?'jejak':label==='Ikut suara'?'suara':'lanjut')+'</span>'
+  // Papan MAIN LAGI di desa berupa papan kayu tua, serasi dengan rumah dan pagar bambu.
+  b.className='papan '+(id==='06-desa'?'kayu':i?'hijau':'kuning');b.style.left=x+'px';b.style.top=y+'px'
+  b.innerHTML='<span>'+label+svg(label==='Ikut jejak'?'jejak':label==='Ikut suara'?'suara':id==='06-desa'?'putar':'lanjut')+'</span>'
   b.onclick=()=>leave(x-(kiko?.x??x),dest);box.append(b)
  })
  stage.classList.add('memilih')

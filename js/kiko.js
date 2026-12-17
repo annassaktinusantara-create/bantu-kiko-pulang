@@ -24,6 +24,8 @@ const root='assets/images/'
 const places=['hutan','sungai','desa']
 // Posisi tokoh dirancang untuk jendela setinggi 762 px; geser ke bawah agar latar 16:9 memenuhi layar.
 const offset={hutan:280,sungai:280,desa:238}
+// Latar khusus: adegan 3a dan 3b memakai hutan tanpa pohon besar agar terasa sudah pindah tempat.
+const LATAR={'03a':'hutan-jalan','03b':'hutan-jalan'}
 function placeOf(id){const c=id.split('-')[0];return c==='06'?'desa':/^(04|05)/.test(c)?'sungai':'hutan'}
 function resize(){
  const scale=Math.min(innerWidth/1920,innerHeight/1080)
@@ -244,7 +246,7 @@ function illustrate(id){
  cancelAnimationFrame(anim);for(const o of [...sprites])drop(o);world.replaceChildren()
  kiko=null;for(const k in cast)delete cast[k]
  sky.className=place+(home?'':' adegan')
- sky.style.backgroundImage='url('+root+place+'.png)'
+ sky.style.backgroundImage='url('+root+(LATAR[code]||place)+'.png)'
  world.style.transform=home?'':'translateY('+offset[place]+'px)'
  if(home){opening();return}
  ambient(place)
@@ -268,9 +270,10 @@ const PAPAN={
  '03a-bebek':[[1680,600]],
  '03b-bubu':[[1640,600]],
  '04-sungai':[[700,900],[1420,900]],
- '06-desa':[[960,640]]
+ // Adegan 6: di depan semak kiri, supaya tidak menutupi Kiko dan Ibu yang berpelukan di kanan.
+ '06-desa':[[560,560]]
 }
-const images=[ibu,...[...places.map(n=>n+'.png'),'langkah.webp','poster-kiko.png',...Object.keys(GERAK).map(n=>'gerak/'+n+'.webp')].map(file=>{
+const images=[ibu,...[...places.map(n=>n+'.png'),'hutan-jalan.png','langkah.webp','poster-kiko.png',...Object.keys(GERAK).map(n=>'gerak/'+n+'.webp')].map(file=>{
  const img=new Image();img.src=root+file;return img
 })]
 Promise.allSettled(images.map(img=>img.decode())).then(()=>stage.dataset.ready='true')
