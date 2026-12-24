@@ -103,20 +103,44 @@ window.STORY = {
         }
       ],
       "narator": "Kiko sendirian di hutan. “Ibu, Ibu di mana?” Kiko melihat jejak besar. “Apa itu jejak Ibu?” Dari semak terdengar suara. “Meong, meong!” “Apa itu suara Ibu?”",
-      "pujian": "Benar, Ki seperti Kiko!",
-      "cobaLagi": "Dengarkan awal nama Kiko.",
       "pilihan": {
         "Ikut jejak": "03a-bebek",
         "Ikut suara": "03b-bubu"
       },
       "tantangan": {
         "tingkat": 1,
-        "perintah": "Mana suku kata pertama Kiko?",
+        "jenis": "susun",
+        "perintah": {
+          "teks": "Ayo susun nama Kiko!",
+          "sukuKata": "A·yo su·sun na·ma Ki·ko!"
+        },
         "opsi": [
-          "Ko",
-          "Ki"
+          "Ki",
+          "ko",
+          "bu"
         ],
-        "jawaban": "Ki"
+        "jawaban": [
+          "Ki",
+          "ko"
+        ],
+        "petunjuk": [
+          {
+            "teks": "Cari Ki, awal nama Kiko.",
+            "sukuKata": "Ca·ri Ki, a·wal na·ma Ki·ko."
+          },
+          {
+            "teks": "Sekarang, cari ko.",
+            "sukuKata": "Se·ka·rang, ca·ri ko."
+          }
+        ],
+        "baca": {
+          "teks": "Baca bersama: Kiko!",
+          "sukuKata": "Ba·ca ber·sa·ma: Ki·ko!"
+        },
+        "pujian": {
+          "teks": "Hore, Kiko berhenti menangis!",
+          "sukuKata": "Ho·re, Ki·ko ber·hen·ti me·na·ngis!"
+        }
       }
     },
     "03a-bebek": {

@@ -1,6 +1,8 @@
 'use strict'
 // Layar muat: bar maju setiap satu aset (gambar, video Ibu, efek suara, huruf) siap.
 // Layar judul baru terbuka setelah semuanya siap; batas 15 detik agar layar tidak pernah macet.
+// Layar judul digambar di sini karena berkas ini dimuat terakhir: semua fungsi menu sudah ada.
+showScene()
 const loadScreen=$('muat'),loadBar=$('muat-bar')
 function mediaReady(m){return new Promise(ok=>{
  if(m.readyState>=3||m.error)return ok()

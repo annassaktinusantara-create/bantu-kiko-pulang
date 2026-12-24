@@ -47,14 +47,16 @@ function sweep(parts,token,seconds,clock,done){
  step()
 }
 function read(){
+ speak(scenes[id].kalimat[line],id.split('-')[0]+'-'+String(line+1).padStart(2,'0'),()=>later(next,JEDA-UTUH))
+}
+// Menampilkan dan membacakan satu kalimat (cerita atau mini game), lalu memanggil done.
+function speak(k,key,done){
  stop()
- const k=scenes[id].kalimat[line],token=track
- const key=id.split('-')[0]+'-'+String(line+1).padStart(2,'0')
- const parts=writeLine(k)
+ const token=track,parts=writeLine(k)
  const finish=()=>{
   if(track!==token)return
   $('ulangi').classList.remove('berbunyi');$('teks').classList.add('utuh')
-  later(()=>{$('teks').classList.remove('utuh');later(next,JEDA-UTUH)},UTUH)
+  later(()=>{$('teks').classList.remove('utuh');done()},UTUH)
  }
  function silent(){
   if(track!==token)return
@@ -80,8 +82,10 @@ function next(){
  else leave(1,a.berikutnya||options[0]?.[1])
 }
 // Kiko berjalan keluar ke arah tujuan sebelum adegan berganti.
-function leave(dx,dest){
+// Bila adegan punya mini game, anak menyelesaikannya dahulu (won) tanpa mengubah jalan pilihannya.
+function leave(dx,dest,won=false){
  if(leaving)return
+ if(!won&&startGame(id,()=>leave(dx,dest,true))){stage.classList.remove('memilih');return}
  leaving=true;stop();stage.classList.remove('memilih')
  if(id==='06-desa'){go(dest);return}
  if(KELUAR[dest])KELUAR[dest](()=>go(dest))
@@ -89,7 +93,7 @@ function leave(dx,dest){
 }
 function go(dest){
  stop();leaving=false
- if(id==='06-desa')trail=[];else trail.push([id,line])
+ if(id==='06-desa'){trail=[];resetSolved()}else trail.push([id,line])
  id=dest;line=0;showScene()
 }
 function showChoices(options){
@@ -105,7 +109,7 @@ function showChoices(options){
 }
 function showLine(){
  const a=scenes[id]
- stage.classList.remove('memilih')
+ endGame();stage.classList.remove('memilih')
  react(id,line)
  $('titik').innerHTML=a.kalimat.map((_,i)=>'<i class="'+(i<line?'dulu':i===line?'kini':'')+'"></i>').join('')
  read()
@@ -123,7 +127,7 @@ let shownPlace=''
 function showScene(back=false){
  const seq=++session,home=id===STORY.awal,place=home?'':placeOf(id)
  const cut=!home&&shownPlace&&place!==shownPlace?'gelap':'sekilas'
- stop();sfxStopAll();stage.classList.add(cut);if(cut==='gelap')sfx('swoosh',.45)
+ stop();endGame();sfxStopAll();stage.classList.add(cut);if(cut==='gelap')sfx('swoosh',.45)
  setTimeout(()=>{if(seq===session){shownPlace=place;draw(seq,home,back)}},home?0:cut==='gelap'?700:220)
 }
 function draw(seq,home,back){
@@ -153,11 +157,11 @@ $('mundur').onclick=()=>{
  if(sameScene)showLine();else showScene(true)
 }
 // Ulangi memutar ulang kalimat beserta gerak Kiko pada kalimat itu.
-$('ulangi').onclick=()=>showLine()
-$('lanjut').onclick=()=>{stop();next()}
+$('ulangi').onclick=()=>game?game.say():showLine()
+$('lanjut').onclick=()=>{stop();if(game)skipGame();else next()}
 $('baru').onclick=()=>{stop();$('konfirmasi').showModal()}
-$('batal').onclick=()=>{$('konfirmasi').close();if(!stage.classList.contains('memilih'))read()}
-$('mulai').onclick=()=>{$('konfirmasi').close();forgetPlaces();trail=[];id=STORY.awal;line=0;leaving=false;showScene()}
+$('batal').onclick=()=>{$('konfirmasi').close();resume()}
+$('mulai').onclick=()=>{$('konfirmasi').close();forgetPlaces();resetSolved();trail=[];id=STORY.awal;line=0;leaving=false;showScene()}
 $('layar').onclick=$('layar-menu').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{notice('Layar penuh tidak tersedia.')}}
 document.onfullscreenchange=()=>{
  const on=!!document.fullscreenElement
@@ -166,4 +170,3 @@ document.onfullscreenchange=()=>{
  $('layar').setAttribute('aria-label',on?'Keluar dari layar penuh':'Layar penuh')
  resize()
 }
-showScene()

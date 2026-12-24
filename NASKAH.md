@@ -56,12 +56,14 @@ Kiko sendirian di hutan. Jejak besar mengarah ke kiri. Telinganya menoleh ke kan
 - **Ikut jejak** → 03a-bebek
 - **Ikut suara** → 03b-bubu
 
-**Tantangan 1** — Mana suku kata pertama Kiko?
+**Tantangan 1 (Panggil Kiko)** — Ayo susun nama Kiko!
 
-- Pilihan — Ko / Ki
-- Kunci — Ki
-- Pujian — Benar, Ki seperti Kiko!
-- Coba lagi — Dengarkan awal nama Kiko.
+- Pilihan — Ki / ko / bu (daun, letaknya diacak)
+- Kunci — Ki, lalu ko
+- Petunjuk 1 — Cari Ki, awal nama Kiko.
+- Petunjuk 2 — Sekarang, cari ko.
+- Baca bersama — Baca bersama: Kiko!
+- Pujian — Hore, Kiko berhenti menangis!
 
 ## 03a · Sepatu siapa?
 

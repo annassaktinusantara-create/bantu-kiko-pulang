@@ -20,6 +20,11 @@ Rekam satu kalimat per berkas MP3, lalu simpan di folder ini dengan nama persis 
 | 02-05.mp3 | Dari semak terdengar suara. |
 | 02-06.mp3 | “Meong, meong!” |
 | 02-07.mp3 | “Apa itu suara Ibu?” |
+| 02-perintah.mp3 | Ayo susun nama Kiko! |
+| 02-petunjuk-1.mp3 | Cari Ki, awal nama Kiko. |
+| 02-petunjuk-2.mp3 | Sekarang, cari ko. |
+| 02-baca.mp3 | Baca bersama: Kiko! |
+| 02-pujian.mp3 | Hore, Kiko berhenti menangis! |
 | 03a-01.mp3 | Kiko mengikuti jejak itu. |
 | 03a-02.mp3 | Tapi, kok ada sepatu? |
 | 03a-03.mp3 | Rupanya itu jejak Bebek! |
