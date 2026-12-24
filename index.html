@@ -4,10 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bantu Kiko Pulang</title>
+<link rel="preload" as="image" href="assets/images/hutan.png" fetchpriority="high">
+<link rel="preload" as="image" href="assets/images/muka-menangis.webp" fetchpriority="high">
 <link rel="stylesheet" href="css/kiko.css">
 <link rel="stylesheet" href="css/gerak.css">
 <link rel="stylesheet" href="css/peta.css">
 <link rel="stylesheet" href="css/tantangan.css">
+<link rel="stylesheet" href="css/beranda.css">
 <link rel="stylesheet" href="css/muat.css">
 </head>
 <body>
@@ -16,7 +19,15 @@
   <div id="film"></div>
   <section id="awal">
     <h1 aria-label="Bantu Kiko Pulang"><span>Bantu</span><strong>Kiko</strong><span>Pulang</span></h1>
+    <div id="ajakan">Bantu aku<br>pulang, ya?</div>
+    <div id="muka" role="img" aria-label="Kiko menangis"><i></i><i></i></div>
     <button id="play" class="kuning">PLAY</button>
+    <button id="lanjutkan" class="hijau" hidden>LANJUTKAN</button>
+    <button id="peta-awal">Peta</button>
+    <button id="buka-lencana" data-info="lencana">Lencana <b></b></button>
+    <button class="guru" data-info="cara">Cara Main</button>
+    <button class="guru" data-info="tujuan">Tujuan</button>
+    <button class="guru" data-info="tentang">Tentang</button>
   </section>
   <section id="cerita" hidden>
     <div id="atas">
@@ -27,20 +38,21 @@
     <div id="pilih"></div>
     <div id="tantangan"></div>
     <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="papan-menu"></button>
-    <button id="ulang" aria-label="Suara" aria-expanded="false" aria-controls="papan-suara"></button>
-    <div id="papan-suara" role="group" aria-label="Pengaturan suara" hidden>
-      <label class="geser"><input type="range" id="vol-cerita" min="0" max="100" step="10"><span>Cerita</span></label>
-      <label class="geser"><input type="range" id="vol-efek" min="0" max="100" step="10"><span>Efek</span></label>
-      <label class="geser"><input type="range" id="vol-latar" min="0" max="100" step="10"><span>Latar</span></label>
-    </div>
     <nav id="papan-menu" aria-label="Menu" hidden>
       <button id="buka-peta">Peta</button>
       <button id="mundur">Kembali</button>
       <button id="lanjut">Lanjut</button>
       <button id="layar-menu">Layar penuh</button>
+      <button id="ke-beranda">Menu awal</button>
       <button id="baru">Main baru</button>
     </nav>
   </section>
+  <button id="ulang" aria-label="Suara" aria-expanded="false" aria-controls="papan-suara"></button>
+  <div id="papan-suara" role="group" aria-label="Pengaturan suara" hidden>
+    <label class="geser"><input type="range" id="vol-cerita" min="0" max="100" step="10"><span>Cerita</span></label>
+    <label class="geser"><input type="range" id="vol-efek" min="0" max="100" step="10"><span>Efek</span></label>
+    <label class="geser"><input type="range" id="vol-latar" min="0" max="100" step="10"><span>Latar</span></label>
+  </div>
   <button id="layar" aria-label="Layar penuh"></button>
   <div id="tirai" aria-hidden="true"></div>
   <div id="pesan" role="status"></div>
@@ -53,13 +65,16 @@
     <h2>Mulai dari awal?</h2>
     <div><button id="batal">Kembali</button><button class="kuning" id="mulai">MAIN BARU</button></div>
   </dialog>
-  <section id="muat" aria-label="Memuat Bantu Kiko Pulang">
-    <p class="judul-muat" aria-hidden="true">Bantu <strong>Kiko</strong> Pulang</p>
-    <img class="peluk" src="assets/images/kiko-ibu.webp" alt="Kiko dan Ibu berpelukan">
+  <dialog id="info" aria-labelledby="judul-info">
+    <h2 id="judul-info"></h2>
+    <div id="isi-info"></div>
+    <button class="kuning" id="tutup-info">Tutup</button>
+  </dialog>
+  <section id="muat" aria-label="Memuat cerita">
     <div id="muat-bar" role="progressbar" aria-label="Memuat" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="muat-isi"></div><img src="assets/images/kepala/kiko.webp" alt=""></div>
   </section>
 </main>
 <script src="story.js"></script><script src="js/klip.js"></script><script src="js/sfx.js"></script><script src="js/kiko.js"></script><script src="js/adegan3.js"></script>
   <script src="js/adegan4.js"></script>
-  <script src="js/adegan5.js"></script><script src="js/adegan6.js"></script><script src="js/lencana.js"></script><script src="js/tantangan.js"></script><script src="js/alur.js"></script><script src="js/menu.js"></script><script src="js/peta.js"></script><script src="js/suara.js"></script><script src="js/muat.js"></script>
+  <script src="js/adegan5.js"></script><script src="js/adegan6.js"></script><script src="js/lencana.js"></script><script src="js/tantangan.js"></script><script src="js/simpan.js"></script><script src="js/alur.js"></script><script src="js/menu.js"></script><script src="js/peta.js"></script><script src="js/suara.js"></script><script src="js/tentang.js"></script><script src="js/beranda.js"></script><script src="js/muat.js"></script>
 </body></html>

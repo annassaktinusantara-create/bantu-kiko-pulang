@@ -1,0 +1,58 @@
+/* Menu awal (js/beranda.js). Tombol anak dan guru di setengah bawah kiri; muka Kiko di kanan. */
+#awal { background: linear-gradient(90deg, #14251199, #14251133 50%, transparent 70%); transition: opacity .35s; }
+#awal > button { position: absolute; }
+#panggung.beranda { background: linear-gradient(#a9dcec, #7fb85a); }
+/* Kiko kecil yang mengitari pohon baru tampil saat loading, supaya tidak ada dua Kiko. */
+#panggung.beranda:not(.memuat) #pentas { opacity: 0; }
+#panggung.memuat #awal, #panggung.memuat #layar, #panggung.memuat #ulang { opacity: 0; pointer-events: none; }
+#awal #play { left: 60px; top: 536px; width: 470px; height: 164px; font-size: 84px; animation: denyut 1.8s ease-in-out infinite; }
+#lanjutkan { left: 552px; top: 536px; width: 450px; height: 164px; border-radius: 100px; font-size: 56px; }
+#peta-awal, #buka-lencana { top: 724px; height: 150px; }
+#peta-awal { left: 60px; width: 340px; }
+#buka-lencana { left: 422px; width: 470px; }
+#buka-lencana b { font: inherit; padding: 8px 20px; border-radius: 30px; background: #ffd84a; }
+#awal .guru { top: 898px; width: 290px; padding: 0; font-size: 46px; color: #fff3d6; background: #3b2410d9; border-color: #2a170a; box-shadow: 0 8px #1d0f05cc, inset 0 5px #7a5230; }
+#awal .guru:nth-of-type(5) { left: 60px; }
+#awal .guru:nth-of-type(6) { left: 372px; }
+#awal .guru:nth-of-type(7) { left: 684px; }
+.beranda #layar, .beranda #ulang { top: 36px; bottom: auto; }
+.beranda #ulang { right: 200px; }
+.beranda #papan-suara { top: 204px; right: 36px; bottom: auto; z-index: 3; }
+
+/* Muka Kiko menangis: lembar 7 kolom, sel 621 x 516 px, diperbesar 1,5 kali. */
+#muka { position: absolute; right: 16px; bottom: 0; width: 621px; height: 516px; scale: 1.5; transform-origin: 100% 100%; background: url('../assets/images/muka-menangis.webp') 0 0 / auto no-repeat; filter: drop-shadow(0 8px 14px #1d0f0566); animation: isak 2.2s ease-in-out infinite; transition: translate .35s ease-in; }
+#panggung.memuat #muka { translate: 0 110%; }
+#muka i { position: absolute; width: 26px; height: 36px; border-radius: 50% 50% 50% 50% / 68% 68% 38% 38%; background: radial-gradient(circle at 35% 62%, #fff 0 16%, #bfeaff 20%, #62b4dc); border: 2px solid #3f88ad; opacity: 0; animation: tetes 2.6s ease-in infinite; }
+#muka i:nth-child(1) { left: 290px; top: 312px; }
+#muka i:nth-child(2) { left: 508px; top: 322px; animation-delay: 1.3s; }
+#ajakan { position: absolute; left: 640px; top: 196px; padding: 26px 48px 32px; border: 8px solid #4a2a10; border-radius: 70px; background: #fff8df; color: #43281c; font: 800 72px/1.1 Baca, sans-serif; animation: ajak 3s ease-in-out infinite; }
+#ajakan:after { content: ""; position: absolute; right: 22px; bottom: -66px; width: 110px; height: 76px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 76'%3E%3Cpath d='M6 4Q30 50 104 70Q66 40 62 4' fill='%23fff8df' stroke='%234a2a10' stroke-width='8' stroke-linejoin='round'/%3E%3Cpath d='M0 0H70V6H0Z' fill='%23fff8df'/%3E%3C/svg%3E"); }
+
+/* Halaman info: Lencana, Cara Main, Tujuan, Tentang */
+#info { top: 50%; transform: translate(-50%, -50%) scale(var(--skala)); width: 1640px; padding: 44px 60px 50px; font-size: 44px; line-height: 1.3; }
+#info h2 { margin-bottom: 28px; }
+#info p { margin: 0 0 26px; }
+#isi-info { display: block; margin-bottom: 34px; }
+.kartu-deret { justify-content: center; align-items: stretch; margin-bottom: 26px; }
+#info .kartu { flex: 1 1 0; flex-direction: column; align-items: center; gap: 12px; padding: 28px 20px; border-radius: 40px; background: #ffe9b8; }
+#info .kartu b { font-size: 48px; }
+#info .kartu span:not(.lencana) { font-size: 38px; }
+#info .gambar { align-items: center; justify-content: center; gap: 18px; min-height: 170px; }
+#info .gambar svg { width: 100px; height: 100px; }
+.kepala { width: 150px; height: 150px; border: 7px solid #502612; border-radius: 50%; background: #fff8df url('../assets/images/kepala/kiko.webp') center / cover; }
+.tanda { display: grid; place-items: center; width: 150px; height: 130px; border: 7px solid #4a2a10; border-radius: 28px; }
+.kuning-tanda { background: #ffcf45; color: #4a2a10; }
+.hijau-tanda { background: #158270; color: #fff; }
+.daun-kecil { display: grid; place-items: center; width: 160px; height: 130px; border: 7px solid #1f4a18; border-radius: 18px 80px; background: #34792c; color: #fff; font-style: normal; font-size: 76px; }
+.tangga .gambar { min-height: 150px; font-size: 56px; line-height: 1.05; color: #117262; }
+.pembuat { align-items: center; gap: 50px; text-align: left; margin-bottom: 20px; }
+#info .pembuat > div:last-child { display: block; flex: 1; }
+#info .pembuat h3 { margin: 0 0 6px; font-size: 60px; }
+#info .pembuat p { margin-bottom: 14px; }
+.foto { display: grid !important; place-items: center; flex: none; width: 340px; height: 340px; border: 10px solid #532e16; border-radius: 50%; background: #ffe9b8 center / cover; color: #a5814f; }
+.kosong { font-style: normal; color: #a5814f; border-bottom: 5px dashed #c9ad86; }
+#info .kredit { margin: 0; font-size: 34px; color: #7a5a3c; }
+
+@keyframes isak { 50% { transform: translateY(5px) scale(1.012, .988); } }
+@keyframes tetes { 0% { opacity: 0; scale: .3; } 18% { opacity: 1; scale: 1; translate: 0 0; } 80% { opacity: 1; } 100% { opacity: 0; translate: 0 190px; } }
+@keyframes ajak { 50% { rotate: -2deg; translate: 0 -8px; } }

@@ -12,7 +12,7 @@ function closeMenu(){
  menuBoard.hidden=true;stage.classList.remove('menu-buka')
  $('menu').setAttribute('aria-expanded','false');$('menu').innerHTML=svg('menu')
 }
-function resume(){if(game)game.say();else if(!stage.classList.contains('memilih')&&!leaving)read()}
+function resume(){if(id===STORY.awal)return;if(game)game.say();else if(!stage.classList.contains('memilih')&&!leaving)read()}
 $('menu').onclick=()=>{if(menuBoard.hidden)openMenu();else{closeMenu();resume()}}
 // Menu tetap terbuka saat Kembali, Lanjut, atau Layar penuh diketuk, supaya guru bisa mengetuk berkali-kali;
 // hanya Peta dan Main baru (yang membuka jendela) menutupnya. Tombol menu sendiri berfungsi buka/tutup.

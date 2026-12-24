@@ -9,7 +9,7 @@ const icons={
  tutup:'<path d="M16 16L48 48M48 16L16 48"/>',
  peta:'<path d="M8 14L24 8L40 14L56 8V50L40 56L24 50L8 56Z"/><path d="M24 8V50M40 14V56"/>',
  kecil:'<path d="M8 22H22V8M56 22H42V8M8 42H22V56M56 42H42V56"/>',
- baru:'<path d="M7 30L32 8L57 30M14 25V55H26V38H38V55H50V25"/>',
+ rumah:'<path d="M7 30L32 8L57 30M14 25V55H26V38H38V55H50V25"/>',
  mundur:'<path d="M54 32H10M30 12L10 32L30 52"/>',
  lanjut:'<path d="M10 32H54M34 12L54 32L34 52"/>',
  putar:'<path d="M50 22A21 21 0 1 0 53 40"/><path d="M52 8V23H37"/>',
@@ -18,8 +18,9 @@ const icons={
  jejak:'<g fill="currentColor" stroke="none"><ellipse cx="16" cy="36" rx="9" ry="14" transform="rotate(-17 16 36)"/><ellipse cx="22" cy="56" rx="7" ry="5"/><ellipse cx="46" cy="16" rx="9" ry="14" transform="rotate(17 46 16)"/><ellipse cx="40" cy="36" rx="7" ry="5"/></g>'
 }
 function svg(name){return '<svg aria-hidden="true" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">'+icons[name]+'</svg>'}
-for(const key of ['layar','baru','mundur','ulang','lanjut','play','menu'])$(key).insertAdjacentHTML('afterbegin',svg(key))
+for(const key of ['layar','mundur','ulang','lanjut','play','menu'])$(key).insertAdjacentHTML('afterbegin',svg(key))
 $('buka-peta').insertAdjacentHTML('afterbegin',svg('peta'));$('layar-menu').insertAdjacentHTML('afterbegin',svg('layar'))
+$('baru').insertAdjacentHTML('afterbegin',svg('putar'));$('ke-beranda').insertAdjacentHTML('afterbegin',svg('rumah'));$('peta-awal').insertAdjacentHTML('afterbegin',svg('peta'))
 const root='assets/images/'
 const places=['hutan','sungai','desa']
 // Posisi tokoh dirancang untuk jendela setinggi 762 px; geser ke bawah agar latar 16:9 memenuhi layar.
@@ -147,22 +148,25 @@ function kikoExit(dx,done){
 // Kaki selalu menapak tanah: jalur depan turun sampai y 940, jalur belakang tetap di jalur rumput (y 770–795)
 // dan hanya mengecil, supaya Kiko tidak tampak melayang di atas semak.
 // Kiko baru tertutup batang dan rumput pangkal pohon saat d < -0,15; saat itu tubuhnya sudah lepas dari tepi batang.
-let openPos=null
+// openStart digeser openingFrom() agar Kiko mulai dari depan pohon saat loading setelah PLAY.
+let openPos=null,openStart=0
+function openingFrom(angle){openStart=performance.now()-(angle-.45)*6000/Math.PI}
 function opening(){
- const shade=element('bayang',0,0,330),cat=element('actor',0,0),start=performance.now()
+ const shade=element('bayang',0,0,330),cat=element('actor',0,0)
+ openStart=performance.now()
  const trunk=element('batang',0,0)
  function frame(now){
-  const time=(now-start)/1000,t=time*Math.PI/6+.45
+  const time=(now-openStart)/1000,t=time*Math.PI/6+.45
   const x=920+500*Math.sin(t),d=Math.cos(t),back=d<0
   const y=back?795+25*d:795+145*d,scale=back?.80+.25*d:.80+.21*d,behind=d<-.15
   openPos={x,front:d>0}
-  frameOf(cat,Math.floor(time*12)%LANGKAH)
+  frameOf(cat,Math.floor(now/1000*12)%LANGKAH)
   placeWalker(cat,x,y,d<0?-scale:scale,scale)
   trunk.style.visibility=behind?'visible':'hidden'
   shade.style.cssText='width:'+330*scale+'px;left:'+x+'px;top:'+y+'px;opacity:'+(behind?0:1)
   anim=requestAnimationFrame(frame)
  }
- frame(start)
+ frame(openStart)
 }
 function ambient(place){
  if(place==='sungai')for(let i=0;i<5;i++){

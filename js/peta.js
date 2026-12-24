@@ -70,7 +70,7 @@ function drawMap(){
 // Kepala Kiko berjalan dari tempat sebelumnya ke tempat sekarang.
 function walkKiko(path){
  const head=$('jalur').querySelector('.kiko-peta'),to=SIMPUL[path[path.length-1]]
- if(!to)return
+ if(!to){head.remove();return}
  const prev=[...path].reverse().find(i=>SIMPUL[i]!==to),from=prev==null?to:SIMPUL[prev]
  const at=n=>({left:(n.x-90)+'px',top:(n.y-125)+'px'})
  Object.assign(head.style,at(to))
@@ -82,7 +82,8 @@ function jump(code){
  const at=trail.findIndex(([s])=>codeOf(s)===code)
  if(at>=0)trail=trail.slice(0,at)
  jumping=true;$('peta').close();jumping=false
- stop();leaving=false;id=Object.keys(scenes).find(k=>codeOf(k)===code);line=0;showScene()
+ const start=()=>{stop();leaving=false;id=Object.keys(scenes).find(k=>codeOf(k)===code);line=0;showScene()}
+ if(id===STORY.awal)enterStory(start);else start()
 }
 $('jalur').onclick=e=>{const b=e.target.closest('button[data-kode]');if(b)jump(b.dataset.kode)}
 $('buka-peta').onclick=()=>{stop();drawMap();$('peta').showModal()}

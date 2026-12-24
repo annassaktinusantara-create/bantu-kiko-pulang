@@ -8,9 +8,11 @@ Titik tengah (·) menandai batas suku kata. Tanda hubung pada kura-kura tetap di
 
 ## Layar pembuka
 
+Layar pembuka adalah menu awal: muka Kiko menangis yang bergerak, PLAY, LANJUTKAN (bila ada cerita yang belum tamat), Peta, Lencana, Cara Main, Tujuan, Tentang, suara, dan layar penuh. Aset dimuat diam-diam di balik menu; Kiko yang mengitari pohon tampil saat loading.
+
 Kiko berjalan mengitari satu pohon sambil menangis. Ia melintas di depan batang, menghilang sejenak di belakangnya, lalu muncul kembali. Gerakan berulang mulus dengan latar diam.
 
-Tampilkan judul Bantu Kiko Pulang dan tombol PLAY lewat HTML. Putar 01-pembuka berulang tanpa teks cerita atau narasi. Satu ketukan PLAY langsung membuka adegan 1 tanpa menunggu putaran selesai.
+Tampilkan judul Bantu Kiko Pulang dan tombol PLAY lewat HTML. Putar 01-pembuka berulang tanpa teks cerita atau narasi. Satu ketukan PLAY menampilkan loading singkat (Kiko berjalan mengitari pohon dengan bar di bawah), lalu membuka adegan 1.
 
 **PLAY** → 01-di-bawah-pohon
 

@@ -131,7 +131,7 @@ function win(g){
  else{g.say=finish;later(finish,900)}
 }
 function reward(){
- solved.add(id)
+ solved.add(id);saveProgress()
  const box=$('tantangan'),count=box.querySelector('.jejak-poin'),total=solved.size*JEJAK_HADIAH
  for(let i=0;i<JEJAK_HADIAH;i++){
   const p=document.createElement('div');p.className='jejak-baru';p.innerHTML=svg('jejak')

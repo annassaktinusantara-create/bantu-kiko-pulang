@@ -1,10 +1,6 @@
-/* Layar muat: tampil saat web pertama dibuka sampai gambar, video dan suara siap (js/muat.js). */
-#muat{position:absolute;inset:0;z-index:50;overflow:hidden;background:radial-gradient(ellipse 560px 62px at 50% 768px,#7fb85a,#7fb85a 60%,transparent 62%),linear-gradient(#a9dcec,#fff1c9 72%);transition:opacity .6s}
-#muat.selesai{opacity:0;pointer-events:none}
-.judul-muat{position:absolute;top:40px;left:0;width:100%;margin:0;text-align:center;font:400 150px/1 Judul;color:#fff8d8;-webkit-text-stroke:20px #502612;paint-order:stroke fill;filter:drop-shadow(0 10px 0 #45220e)}
-.judul-muat strong{font-weight:400;color:#ffbb30;font-size:190px}
-.peluk{position:absolute;left:50%;top:250px;width:820px;translate:-50% 0;transform-origin:50% 100%;animation:peluk 2.4s ease-in-out infinite}
-@keyframes peluk{50%{scale:1.02 .98}}
-#muat-bar{position:absolute;left:410px;top:930px;width:1100px;height:70px;border:7px solid #502612;border-radius:40px;background:#fff8df;box-shadow:0 8px #45220e}
-#muat-isi{position:absolute;inset:6px;border-radius:30px;background:linear-gradient(#ffd75a,#f48318);transform-origin:0 50%;scale:var(--isi,0) 1;transition:scale .4s}
-#muat-bar img{position:absolute;top:-35px;left:calc(var(--isi,0) * 100%);width:126px;height:126px;object-fit:cover;object-position:50% 20%;border:7px solid #502612;border-radius:50%;background:#fff8df;translate:-50% 0;transition:left .4s}
+/* Loading setelah PLAY: menu awal menepi, Kiko berjalan mengitari pohon, bar di bawah (js/muat.js). */
+#muat { position: absolute; inset: 0; display: none; pointer-events: none; }
+#panggung.memuat #muat { display: block; animation: muncul .3s ease-out; }
+#muat-bar { position: absolute; left: 410px; top: 960px; width: 1100px; height: 70px; border: 7px solid #502612; border-radius: 40px; background: #fff8df; box-shadow: 0 8px #45220e; }
+#muat-isi { position: absolute; inset: 6px; border-radius: 30px; background: linear-gradient(#ffd75a, #f48318); transform-origin: 0 50%; scale: var(--isi, 0) 1; }
+#muat-bar img { position: absolute; top: -35px; left: calc(var(--isi, 0) * 100%); width: 126px; height: 126px; object-fit: cover; object-position: 50% 20%; border: 7px solid #502612; border-radius: 50%; background: #fff8df; translate: -50% 0; }

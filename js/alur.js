@@ -107,7 +107,7 @@ function showChoices(options){
   b.innerHTML='<span>'+label+svg(label==='Ikut jejak'?'jejak':label==='Ikut suara'?'suara':id==='06-desa'?'putar':'lanjut')+'</span>'
   b.onclick=()=>leave(x-(kiko?.x??x),dest);box.append(b)
  })
- if(id==='06-desa')showSummary(box)
+ if(id==='06-desa'){showSummary(box);clearProgress()}
  stage.classList.add('memilih')
 }
 function showLine(){
@@ -136,12 +136,13 @@ function showScene(back=false){
 function draw(seq,home,back){
  const a=scenes[id]
  illustrate(id)
- // Tempat yang dibuka dicatat untuk peta (peta.js, dimuat setelah berkas ini).
- if(typeof rememberPlace==='function')rememberPlace(id)
+ // Tempat yang dibuka dicatat untuk peta (peta.js), adegan terakhir untuk LANJUTKAN (simpan.js).
+ rememberPlace(id);saveProgress()
+ stage.classList.toggle('beranda',home)
  stage.classList.remove('gelap','sekilas','memilih')
  $('film').querySelector('video')?.pause();$('film').replaceChildren()
  ambience(home?'':placeOf(id))
- $('awal').hidden=!home;$('cerita').hidden=home;$('layar').hidden=!home;if(home)closeMenu()
+ $('awal').hidden=!home;$('cerita').hidden=home;$('layar').hidden=!home;if(home){closeMenu();openHome()}
  $('teks').replaceChildren();$('titik').replaceChildren()
  for(const dest of a.pilihan?Object.values(a.pilihan):[a.berikutnya])clip(scenes[dest])
  const v=clip(a)
@@ -151,7 +152,6 @@ function draw(seq,home,back){
  v.onerror=()=>{v.remove();start()};$('film').append(v)
  v.play().catch(()=>{v.remove();start()})
 }
-$('play').onclick=()=>go(scenes[id].pilihan.PLAY)
 $('mundur').onclick=()=>{
  stop();const prev=trail.pop()
  leaving=false
@@ -164,7 +164,7 @@ $('ulangi').onclick=()=>game?game.say():showLine()
 $('lanjut').onclick=()=>{stop();if(game)skipGame();else next()}
 $('baru').onclick=()=>{stop();$('konfirmasi').showModal()}
 $('batal').onclick=()=>{$('konfirmasi').close();resume()}
-$('mulai').onclick=()=>{$('konfirmasi').close();forgetPlaces();forgetBadges();resetSolved();trail=[];id=STORY.awal;line=0;leaving=false;showScene()}
+$('mulai').onclick=()=>{$('konfirmasi').close();forgetPlaces();forgetBadges();clearProgress();resetSolved();trail=[];id=STORY.awal;line=0;leaving=false;showScene()}
 $('layar').onclick=$('layar-menu').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{notice('Layar penuh tidak tersedia.')}}
 document.onfullscreenchange=()=>{
  const on=!!document.fullscreenElement
