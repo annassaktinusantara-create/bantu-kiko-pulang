@@ -1,19 +1,27 @@
 /* Mini game membaca di dalam adegan (js/tantangan.js) */
 #tantangan { position: absolute; inset: 0; pointer-events: none; }
 #tantangan .papan-nama { position: absolute; left: 50%; top: 220px; translate: -50% 0; display: flex; gap: 20px; padding: 26px 34px 34px; border: 8px solid #4a2a10; border-radius: 34px; background: repeating-linear-gradient(0deg, #b47637 0 60px, #a8692f 60px 64px); box-shadow: 0 12px #4a2a10; animation: turun .6s cubic-bezier(.3, 1.6, .5, 1) both; }
-#tantangan .papan-nama span { display: grid; place-items: center; width: 220px; height: 170px; border: 7px dashed #ffe9b8; border-radius: 26px; background: #4a2a1066; font: 800 128px/1 Baca, sans-serif; color: #3a2108; }
+#tantangan .papan-nama span { display: grid; place-items: center; min-width: 220px; height: 170px; border: 7px dashed #ffe9b8; border-radius: 26px; background: #4a2a1066; font: 800 128px/1 Baca, sans-serif; color: #3a2108; }
+#tantangan .papan-nama .isi:only-child { padding: 0 36px; }
+#tantangan .papan-nama.kalimat { top: 190px; padding: 18px 30px 26px; }
+#tantangan .papan-nama.kalimat span { min-width: 700px; height: 130px; font-size: 80px; white-space: nowrap; }
+#tantangan .papan-nama.frasa .isi { padding: 0 24px; }
 #tantangan .papan-nama .giliran { border-color: #ffd84a; background: #ffd84a40; animation: denyut 1.6s ease-in-out infinite; }
 #tantangan .papan-nama .isi { border: 7px solid #4a2a10; background: #fff8df; }
 #tantangan .papan-nama.jadi { gap: 0; transition: gap .4s; animation: denyut 1.2s ease-in-out infinite; }
 #tantangan .papan-nama.jadi .isi { background: #ffe37a; }
-#tantangan .papan-nama.jadi .isi:first-child { justify-content: end; border-right: 0; border-radius: 26px 0 0 26px; }
-#tantangan .papan-nama.jadi .isi:last-child { justify-content: start; margin-left: -1px; border-left: 0; border-radius: 0 26px 26px 0; }
+#tantangan .papan-nama.jadi .isi:not(:last-child) { justify-content: end; border-right: 0; border-radius: 26px 0 0 26px; }
+#tantangan .papan-nama.jadi .isi:not(:first-child) { justify-content: start; margin-left: -1px; border-left: 0; border-radius: 0 26px 26px 0; }
 
 /* Daun jawaban: 280 x 210 px, tulisan 116 px */
-#tantangan .suku { position: absolute; translate: -50% 0; pointer-events: auto; width: 280px; height: 210px; padding: 0; border: 8px solid #1f4a18; border-radius: 24px 130px 24px 130px; background: linear-gradient(135deg, #0000 49%, #1f4a1855 49% 51%, #0000 51%), #34792c; box-shadow: 0 12px #1f4a18, inset 0 10px #5fa84b; font: 800 116px/1 Baca, sans-serif; color: #fff; text-shadow: 0 5px #1f4a18; animation: tumbuh .5s cubic-bezier(.3, 1.6, .5, 1) var(--tunda) both; }
+#tantangan .suku { position: absolute; translate: -50% 0; pointer-events: auto; width: 280px; height: 210px; padding: 0; border: 8px solid #1f4a18; border-radius: 24px 130px 24px 130px; background: linear-gradient(135deg, #0000 49%, #1f4a1855 49% 51%, #0000 51%), #34792c; box-shadow: 0 12px #1f4a18, inset 0 10px #5fa84b; font: 800 116px/1 Baca, sans-serif; color: #fff; text-shadow: 0 5px #1f4a18; transform-origin: 50% 0; animation: tumbuh .5s cubic-bezier(.3, 1.6, .5, 1) var(--tunda) both, ayun 4.5s ease-in-out calc(var(--tunda) * 10 + .5s) infinite; }
+/* Kata utuh: tulisan 96 px, lebar mengikuti kata */
+#tantangan .suku.pilih, #tantangan .suku.frasa { width: auto; min-width: 250px; height: 190px; padding: 0 34px; border-radius: 24px 90px 24px 90px; font-size: 96px; }
+/* Kalimat di dalam gelembung: tulisan 72 px, dua baris */
+#tantangan .suku.kalimat { width: 430px; height: 250px; padding: 0 20px; border-color: #2b86a5; border-radius: 50%; background: radial-gradient(circle at 26% 22%, #fff 0 7%, #0000 8%), radial-gradient(circle at 50% 40%, #fff 40%, #bdf1ff); box-shadow: 0 10px #2b86a566; font-size: 72px; line-height: 1.05; color: #0b3447; text-shadow: none; }
 #tantangan .suku:active { translate: -50% 6px; }
 #tantangan .suku.redup { opacity: .45; animation: geleng .5s ease-in-out; }
-#tantangan .suku.tuntun { border-color: #ffd84a; box-shadow: 0 0 0 12px #ffd84a, 0 0 50px 20px #ffe37a; animation: denyut 1.1s ease-in-out infinite; }
+#tantangan .suku.tuntun { border-color: #ffd84a; box-shadow: 0 0 0 12px #ffd84a, 0 0 50px 20px #ffe37a; animation: denyut 1.1s ease-in-out infinite, ayun 3s ease-in-out infinite; }
 #tantangan .suku.terbang { z-index: 2; pointer-events: none; animation: none; }
 #tantangan .suku.gugur { pointer-events: none; opacity: 0; transition: opacity .4s; animation: none; }
 
@@ -24,7 +32,22 @@
 #tantangan .jejak-baru { position: absolute; left: 850px; top: 640px; color: #4a2a10; opacity: 0; animation: kumpul 1.1s ease-in-out both; }
 #tantangan .jejak-baru svg { width: 120px; height: 120px; filter: drop-shadow(0 0 10px #ffd84a) drop-shadow(0 0 10px #ffd84a); }
 
+/* Lencana hewan dan ringkasan adegan 6 (js/lencana.js) */
+.lencana { position: relative; width: 140px; height: 140px; }
+.lencana i { position: absolute; inset: 0; border: 8px solid #c9ad86; border-radius: 50%; background: #fff center / cover; filter: grayscale(1) contrast(.4) brightness(1.35); }
+.lencana.dapat i { border-color: #f0a500; filter: none; box-shadow: 0 0 0 6px #ffd84a; }
+.lencana.dapat:after { content: ""; position: absolute; right: -16px; bottom: -10px; width: 64px; height: 64px; background: #ffb81c; clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+#tantangan .lencana-baru { position: absolute; left: 960px; top: 500px; width: 260px; height: 260px; margin-left: -130px; animation: lencana 2s ease-in-out both; }
+.ringkasan { position: absolute; left: 60px; top: 220px; display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 20px 40px 34px; border: 8px solid #4a2a10; border-radius: 40px; background: #fff8df; box-shadow: 0 12px #4a2a10; color: #4a2a10; pointer-events: none; animation: tumbuh .5s cubic-bezier(.3, 1.6, .5, 1) both; }
+.ringkasan .jumlah { display: flex; align-items: center; gap: 20px; font: 800 96px/1 Baca, sans-serif; font-variant-numeric: tabular-nums; }
+.ringkasan .jumlah svg { width: 96px; height: 96px; }
+.ringkasan .deret { display: flex; gap: 26px; }
+.ringkasan .lencana.dapat { animation: tumbuh .5s cubic-bezier(.3, 1.6, .5, 1) var(--tunda) both; }
+
 @keyframes turun { from { opacity: 0; translate: -50% -80px; } }
 @keyframes tumbuh { from { opacity: 0; scale: .3; } }
+/* Daun berayun pelan, lalu sesekali melonjak dan bergoyang sigap; --tunda membuatnya bergantian */
+@keyframes ayun { 18% { rotate: -5deg; transform: translateY(-6px); } 46% { rotate: 5deg; transform: translateY(6px); } 64% { rotate: 0deg; transform: translateY(8px) scale(1.05, .93); } 69% { rotate: -9deg; transform: translateY(-34px) scale(.96, 1.06); } 74% { rotate: 9deg; transform: translateY(0) scale(1.04, .96); } 79% { rotate: -6deg; transform: translateY(-10px); } 84% { rotate: 4deg; transform: none; } 90% { rotate: 0deg; transform: none; } }
 @keyframes geleng { 20%, 60% { rotate: -6deg; } 40%, 80% { rotate: 6deg; } }
 @keyframes kumpul { 0% { opacity: 0; scale: .4; } 25% { opacity: 1; scale: 1.2; } 100% { opacity: 0; translate: -790px -410px; scale: .6; } }
+@keyframes lencana { 0% { opacity: 0; scale: .2; rotate: -30deg; } 20%, 75% { opacity: 1; scale: 1; rotate: 0deg; } 100% { opacity: 0; scale: .5; translate: 0 -80px; } }

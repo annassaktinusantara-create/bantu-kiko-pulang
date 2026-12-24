@@ -54,16 +54,16 @@ SETUP['06']=()=>{
  world.append(ibuClip);ibuPlay(0,DIAM);cast.ibu={}
  // Bunyi kertas saat poster menyentuh dinding (detik 1,8 video).
  sfxLater(1800,'kertas',.5)
- kikoEnter(-200,520,KAKI_DESA,KIKO_DESA,3)
+ kikoEnter(-200,520,KAKI_DESA,KIKO_DESA,3,'tenang')
 }
 // Kiko web memudar tepat saat Kiko di video muncul, lalu pelukan diulang pada rentang 20,33–23,75 dtk:
 // dua frame itu paling mirip (selisih 1,8 dari 255), jadi sambungan ulangnya tidak tersentak.
 const PELUK=[20.33,23.75]
 function hugStart(from=KIKO_MUNCUL){if(kiko){cancelAnimationFrame(anim);drop(kiko.obj,true);kiko.shade?.remove();kiko=null}ibuPlay(from,PELUK)}
 REAKSI['06']={
- 0:()=>{cueReset();if(!VIDEO_IBU)return kikoDo('kaget');line6(0,'menangis',()=>ibuAt(0,DIAM+.05,0,DIAM));kikoDo('kaget')},
+ 0:()=>{cueReset();if(!VIDEO_IBU)return kikoDo('kaget');line6(0,'tenang',()=>ibuAt(0,DIAM+.05,0,DIAM));kikoDo('kaget')},
  // "Ibu sedang menempel poster": Kiko menoleh ke arah Ibu dan diam memandang (bukan gerak "dengar" yang dipakai lagi di kalimat 3).
- 1:()=>{cueReset();line6(1,'menangis',()=>ibuAt(0,DIAM+.05,2.5,DIAM));kikoDo('menoleh',{hold:true})},
+ 1:()=>{cueReset();line6(1,'tenang',()=>ibuAt(0,DIAM+.05,2.5,DIAM));kikoDo('menoleh',{hold:true})},
  // "Tulisannya Dicari Kiko": Kiko menatap poster.
  2:()=>{cueReset();line6(2,'tatap',()=>ibuAt(5,DIAM+.05,6.5,DIAM));kikoDo('tatap',{hold:true})},
  // "Kok kumisku miring, Bu?": Kiko bertanya, lalu mulai terkikik sebelum kalimat "Kiko pun tertawa".
@@ -91,5 +91,5 @@ function desaStill(){
 function hugStill(){
  const k=kiko;if(!k||k.walking)return
  drop(k.obj);k.shade?.remove();kiko=null
- walk(k.x,1260,k.feet,k.s,1.1,()=>{kiko={x:1260,feet:k.feet,s:k.s,flip:false,rest:'tertawa',standing:true};kikoDo('tertawa')})
+ walk(k.x,1260,k.feet,k.s,1.1,k.rest,()=>{kiko={x:1260,feet:k.feet,s:k.s,flip:false,rest:'tertawa',standing:true};kikoDo('tertawa')})
 }

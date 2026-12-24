@@ -1,10 +1,39 @@
 'use strict'
 // Mini game membaca di dalam adegan. Isinya berasal dari "tantangan" di story.js.
-// Contoh pertama: adegan 2 "Panggil Kiko" (jenis "susun"): ketuk daun suku kata berurutan.
+// Jenis "susun": suku kata berurutan (adegan 2). "pilih": satu kata (3a, 3b). "frasa": dua kata berurutan (4).
+// "kalimat": satu kalimat di dalam gelembung (5a, 5b).
+// Jawaban benar menjadi sebab kejadian berikutnya di cerita (hasil di MAIN).
 // Tidak ada bunyi gagal, batas waktu, atau pengurangan poin.
 const JEJAK_HADIAH=3
-// Titik tengah atas daun jawaban: setengah bawah layar, tidak menutupi Kiko (x 630–1130).
-const TEMPAT_DAUN=[[430,610],[1340,610],[1650,560]]
+// daun: titik tengah atas daun jawaban, di setengah bawah layar dan tidak menutupi tokoh.
+// mulai: keadaan tokoh saat mini game dibuka. hasil: akibat jawaban benar, digerakkan sebelum kalimatnya dibacakan.
+const MAIN={
+ '02':{
+  daun:[[430,610],[1340,610],[1650,595]],
+  mulai:()=>{kiko.flip=false;kikoDo('menangis')},
+  // Setelah suku kata pertama terpasang, Kiko berhenti menangis dan menoleh.
+  langkah:()=>kikoDo('menoleh',{hold:true}),
+  hasil:()=>{kiko.rest='tenang';kikoDo('tatap')}
+ },
+ '03a':{
+  daun:[[165,600],[425,680],[1600,630]],
+  mulai:()=>kikoDo('tenang'),
+  hasil:bootFix
+ },
+ '03b':{
+  daun:[[190,610],[530,660],[1690,620]],
+  mulai:()=>{friendFace('bubu',true);kikoDo('tenang')},
+  hasil:()=>friendFace('bubu',false)
+ },
+ '04':{
+  daun:[[470,690],[980,710],[1490,690]],
+  mulai:()=>kikoDo('tenang'),
+  hasil:()=>{standSign(true);kikoDo('tenang')}
+ },
+ // 5a dan 5b: akibatnya adalah kalimat cerita berikutnya (gelembung mendorong, kuda nil bersin).
+ '05a':{daun:[[240,570],[715,630],[1690,600]]},
+ '05b':{daun:[[225,640],[620,540],[1010,640]]}
+}
 let game=null
 // Tantangan yang selesai pada permainan ini; setiap tantangan bernilai 3 jejak kaki.
 const solved=new Set()
@@ -19,28 +48,33 @@ function endGame(){
  if(!game)return
  game=null;stage.classList.remove('bermain');$('tantangan').replaceChildren()
 }
-// Memulai mini game adegan ini. done dipanggil setelah selesai; false bila adegan belum punya mini game.
-function startGame(scene,done){
+// Memulai mini game bila tempatnya cocok: at = nomor kalimat yang baru selesai, atau 'pilihan' (setelah papan diketuk).
+// done dipanggil setelah selesai; false bila tidak ada mini game di sini.
+function startGame(scene,at,done){
  const a=scenes[scene],t=a.tantangan
- if(t?.jenis!=='susun')return false
+ if(!t?.jenis||t.setelah!==at)return false
  stop();endGame()
  const box=$('tantangan'),code=scene.split('-')[0]
  const g=game={step:0,wrong:0,done,say:null}
  stage.classList.add('bermain');$('titik').replaceChildren()
  box.innerHTML='<div class="jejak-poin">'+svg('jejak')+'<b>'+solved.size*JEJAK_HADIAH+'</b></div>'
-  +'<div class="papan-nama">'+t.jawaban.map(()=>'<span></span>').join('')+'</div>'
+  +'<div class="papan-nama '+t.jenis+'">'+t.jawaban.map(()=>'<span></span>').join('')+'</div>'
  shuffle(t.opsi).forEach((label,i)=>{
-  const b=document.createElement('button'),[x,y]=TEMPAT_DAUN[i]
-  b.className='suku';b.textContent=label;b.style.left=x+'px';b.style.top=y+'px';b.style.setProperty('--tunda',i*.15+'s')
+  const b=document.createElement('button'),[x,y]=MAIN[code].daun[i]
+  b.className='suku '+t.jenis;b.textContent=label;b.style.left=x+'px';b.style.top=y+'px';b.style.setProperty('--tunda',i*.15+'s')
   b.onclick=()=>pick(g,b,label);box.append(b)
  })
  markSlot()
- if(kiko&&!kiko.walking){kiko.flip=false;kikoDo('menangis')}
+ if(kiko&&!kiko.walking)MAIN[code].mulai?.()
  say(g,t.perintah,code+'-perintah')
  return true
 }
 // Kalimat mini game disimpan agar tombol Ulangi dan penutupan menu membacakan bagian yang sama.
-function say(g,k,key,after){g.say=()=>speak(k,key,()=>{if(game===g)after?.()});g.say()}
+// delay memberi waktu gerak tampil lebih dulu.
+function say(g,k,key,after,delay=0){
+ g.say=()=>speak(k,key,()=>{if(game===g)after?.()})
+ if(delay)later(g.say,delay);else g.say()
+}
 function markSlot(){
  $('tantangan').querySelectorAll('.papan-nama span').forEach((s,i)=>s.classList.toggle('giliran',i===game.step))
 }
@@ -66,6 +100,7 @@ function place(g,b,label){
  const dy=board.offsetTop+slot.offsetTop+slot.offsetHeight/2-(b.offsetTop+b.offsetHeight/2)
  sfx('swoosh',.4)
  b.animate([{transform:'none'},{transform:'translate('+dx+'px,'+dy+'px) scale(.8)'}],{duration:500,easing:'ease-in-out',fill:'forwards'})
+ const helped=g.wrong>0
  g.step++;g.wrong=0
  for(const s of box.querySelectorAll('.redup')){s.classList.remove('redup');s.disabled=false}
  markSlot()
@@ -74,18 +109,26 @@ function place(g,b,label){
  setTimeout(()=>{
   if(game!==g)return
   b.remove();slot.textContent=label;slot.classList.add('isi');sfx('ding',.5)
-  if(last)win(g);else if(kiko&&!kiko.walking)kikoDo('menoleh',{hold:true})
+  if(last){win(g);return}
+  if(kiko&&!kiko.walking)MAIN[id.split('-')[0]].langkah?.()
+  // Petunjuk lama sudah tidak berlaku; ganti dengan petunjuk suku kata berikutnya.
+  if(helped)say(g,t.petunjuk[g.step],id.split('-')[0]+'-petunjuk-'+(g.step+1))
  },500)
 }
-// Selesai: Kiko tertawa, kata dibaca bersama, tiga jejak kaki didapat, lalu cerita berlanjut.
+// Selesai: jawaban dibaca bersama, akibatnya terjadi di cerita, tiga jejak kaki didapat, lalu cerita berlanjut.
+// Tanpa "baca" atau "pujian", kalimat cerita berikutnya yang menceritakan hasilnya.
 function win(g){
  const t=scenes[id].tantangan,code=id.split('-')[0]
  $('tantangan').querySelector('.papan-nama').classList.add('jadi')
- if(kiko&&!kiko.walking)kikoDo('tertawa')
- say(g,t.baca,code+'-baca',()=>{
+ const close=()=>{endGame();g.done()}
+ const finish=()=>{
+  if(kiko&&!kiko.walking)MAIN[code].hasil?.()
   reward()
-  say(g,t.pujian,code+'-pujian',()=>{endGame();g.done()})
- })
+  if(t.pujian)say(g,t.pujian,code+'-pujian',close,700)
+  else{g.say=close;later(close,2000)}
+ }
+ if(t.baca)say(g,t.baca,code+'-baca',finish)
+ else{g.say=finish;later(finish,900)}
 }
 function reward(){
  solved.add(id)
@@ -93,6 +136,11 @@ function reward(){
  for(let i=0;i<JEJAK_HADIAH;i++){
   const p=document.createElement('div');p.className='jejak-baru';p.innerHTML=svg('jejak')
   p.style.animationDelay=i*.3+'s';p.onanimationend=()=>p.remove();box.append(p)
+ }
+ // Mini game hewan juga memberi lencana hewan itu.
+ if(earnBadge(id)){
+  const l=document.createElement('div');l.className='lencana dapat lencana-baru';l.innerHTML=badgeImage(id.split('-')[0])
+  l.onanimationend=e=>{if(e.target===l)l.remove()};box.append(l)
  }
  sfx('ding',.6)
  count.querySelector('b').textContent=total;count.classList.add('tambah')

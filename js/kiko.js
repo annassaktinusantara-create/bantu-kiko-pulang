@@ -41,6 +41,9 @@ function element(cls,x,y,w){
 }
 const ibu=new Image();ibu.alt='';ibu.src=root+'ibu.webp'
 
+// Gerak diam yang tenang: paruh akhir "dengar" (Kiko sudah tersenyum, ekor bergoyang) diputar maju-mundur.
+GERAK.tenang={...GERAK.dengar,loop:true,n:28,lembar:'dengar',urut:[...Array(28).keys()].map(i=>i<15?15+i:43-i)}
+
 // Mesin sprite: satu putaran animasi untuk semua lembar sprite, 12 gambar per detik.
 const sprites=new Set()
 // Sprite ditempatkan pada jangkar kakinya (ax, ay) dan diperbesar dengan faktor k dari klip.js,
@@ -49,7 +52,7 @@ const sprites=new Set()
 function sprite(name,x,feet,s,flip=false,onEnd=null,hold=false){
  const m=GERAK[name],el=document.createElement('div'),z=s*m.k
  el.className='sprite'
- el.style.cssText='width:'+m.w*z+'px;height:'+m.h*z+'px;left:'+(x-(flip?m.w-m.ax:m.ax)*z)+'px;top:'+(feet-m.ay*z)+'px;background-image:url('+root+'gerak/'+name+'.webp);background-size:'+m.cols*m.w*z+'px auto'+(flip?';transform:scaleX(-1)':'')
+ el.style.cssText='width:'+m.w*z+'px;height:'+m.h*z+'px;left:'+(x-(flip?m.w-m.ax:m.ax)*z)+'px;top:'+(feet-m.ay*z)+'px;background-image:url('+root+'gerak/'+(m.lembar||name)+'.webp);background-size:'+m.cols*m.w*z+'px auto'+(flip?';transform:scaleX(-1)':'')
  const obj={el,m,s:z,onEnd,hold,start:performance.now()}
  sprites.add(obj);world.append(el);return obj
 }
@@ -64,6 +67,7 @@ function tick(now){
   let f=Math.floor((now-o.start)/1000*12)
   if(o.m.loop)f%=o.m.n
   else if(f>=o.m.n){f=o.m.n-1;if(o.onEnd){const cb=o.onEnd;o.onEnd=null;cb()}}
+  if(o.m.urut)f=o.m.urut[f]
   o.el.style.backgroundPosition=(-(f%o.m.cols)*o.m.w*o.s)+'px '+(-Math.floor(f/o.m.cols)*o.m.h*o.s)+'px'
  }
  requestAnimationFrame(tick)
@@ -97,7 +101,7 @@ function kikoWalkTo(to,done){
  // Sudah di tujuan (mis. saat Ulangi): tidak perlu berjalan di tempat.
  if(Math.abs(to-me.x)<5){if(done)done();else kikoDo(me.rest);return}
  const seq=me.seq;drop(me.obj,true);me.obj=null;me.shade?.remove();me.walking=true
- walk(me.x,to,me.feet,me.s,Math.max(.4,Math.abs(to-me.x)/290),()=>{
+ walk(me.x,to,me.feet,me.s,Math.max(.4,Math.abs(to-me.x)/290),me.rest,()=>{
   if(kiko!==me)return
   me.x=to;me.flip=false;me.walking=false;me.shade=element('bayang',to,me.feet,300*me.s)
   if(me.seq!==seq){kikoDo(me.rest);const next=me.pending;me.pending=null;next?.()}
@@ -107,8 +111,9 @@ function kikoWalkTo(to,done){
 function frameOf(cat,n){cat.style.backgroundPosition=(-660*(n%6))+'px '+(-520*Math.floor(n/6))+'px'}
 // Sel langkah 660x520: telapak kaki di (356, 497), juga titik asal skala di css .actor.
 function placeWalker(cat,x,feet,sx,sy){cat.style.transform='translate('+(x-356)+'px,'+(feet-497)+'px) scale('+sx+','+sy+')'}
-function walk(from,to,feet,s,seconds,done){
- const shade=element('bayang',from,feet,330*s),cat=element('actor',0,0),flip=to<from?-1:1
+// Selama rest masih "menangis" langkahnya berurai air mata; setelah itu memakai langkah yang tersenyum.
+function walk(from,to,feet,s,seconds,rest,done){
+ const shade=element('bayang',from,feet,330*s),cat=element(rest==='menangis'?'actor':'actor tenang',0,0),flip=to<from?-1:1
  const start=performance.now();let step=-1
  const place=x=>{placeWalker(cat,x,feet,flip*s,s);shade.style.left=x+'px'}
  place(from)
@@ -126,7 +131,7 @@ function walk(from,to,feet,s,seconds,done){
 function kikoEnter(from,to,feet,s,seconds,rest='menangis'){
  const me={x:to,feet,s,flip:false,rest,walking:true,standing:true,seq:0}
  kiko=me
- walk(from,to,feet,s,seconds,()=>{
+ walk(from,to,feet,s,seconds,rest,()=>{
   if(kiko!==me)return
   me.shade=element('bayang',to,feet,300*s);me.walking=false
   kikoDo(me.rest);const next=me.pending;me.pending=null;next?.()
@@ -136,7 +141,7 @@ function kikoEnter(from,to,feet,s,seconds,rest='menangis'){
 function kikoExit(dx,done){
  if(!kiko||kiko.walking||!kiko.standing){done();return}
  const k=kiko,to=dx>0?2150:-250;kiko=null;drop(k.obj);k.shade?.remove()
- walk(k.x,to,k.feet,k.s,Math.abs(to-k.x)/620,done)
+ walk(k.x,to,k.feet,k.s,Math.abs(to-k.x)/620,k.rest,done)
 }
 // Pembuka: Kiko mengitari pohon (pusat x 920, jari-jari 500) di luar akar dalam 12 detik per putaran.
 // Kaki selalu menapak tanah: jalur depan turun sampai y 940, jalur belakang tetap di jalur rumput (y 770–795)
@@ -273,7 +278,7 @@ const PAPAN={
  // Adegan 6: di depan semak kiri, supaya tidak menutupi Kiko dan Ibu yang berpelukan di kanan.
  '06-desa':[[560,560]]
 }
-const images=[ibu,...[...places.map(n=>n+'.png'),'hutan-jalan.png','langkah.webp','poster-kiko.png',...Object.keys(GERAK).map(n=>'gerak/'+n+'.webp')].map(file=>{
+const images=[ibu,...[...places.map(n=>n+'.png'),'hutan-jalan.png','langkah.webp','langkah-tenang.webp','poster-kiko.png',...Object.keys(GERAK).filter(n=>!GERAK[n].lembar).map(n=>'gerak/'+n+'.webp')].map(file=>{
  const img=new Image();img.src=root+file;return img
 })]
 Promise.allSettled(images.map(img=>img.decode())).then(()=>stage.dataset.ready='true')

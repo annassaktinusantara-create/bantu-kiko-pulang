@@ -25,18 +25,26 @@ function rock(show,rise){
  b.classList.toggle('sembunyi',!show)
  if(rise){b.classList.remove('timbul');void b.offsetWidth;b.classList.add('timbul');sfx('gelembung',.5)}
 }
+// Papan arah "seberang sungai" di pinggir sungai, berdiri setelah anak menyusun tulisannya.
+// Tetap berdiri di adegan 5 karena tempatnya sama.
+function standSign(fresh){
+ if(document.querySelector('.papan-arah'))return
+ const p=element('papan-arah'+(fresh?' baru':''),550,190);p.innerHTML='<span>seberang<br>sungai</span>';world.prepend(p)
+ if(fresh)sfx('mendarat',.6)
+}
 SETUP['04']=()=>{
  // Batu dibuat lebih dulu supaya kura-kura (yang membawa Kiko) berenang di depannya.
  element('batu sembunyi',1256,470)
  friend('kurakura',KURA_JAUH,600,.66,true)
  cast.kurakura.obj.el.classList.add('renang');turtleLook(true);friendShow('kurakura',false)
- kikoEnter(-120,236,461,.5,2)
+ kikoEnter(-120,236,461,.5,2,'tenang')
 }
 REAKSI['04']={
  0:()=>{kuraAway();rock(false)},
  1:()=>{kuraAway();rock(false);kikoDo('menoleh')},
  2:()=>{kuraAway();rock(false);kikoDo('tatap')},
- 3:()=>{kuraAway();rock(false);kikoDo('menangis')},
+ // "Mungkin Ibu sudah pulang.": Kiko ragu, tetapi tidak menangis lagi.
+ 3:()=>{kuraAway();rock(false);kikoDo('menoleh',{hold:true})},
  4:()=>{rock(false);kuraIn(3);sfx('gelembung',.4);kikoDo('kaget')},
  5:()=>{kuraIn();rock(true,true);kikoDo('dengar')},
  6:()=>{kuraIn();rock(true);kikoDo('menoleh')}

@@ -5,7 +5,7 @@
 // sesuai kalimat, sehingga Lanjut, Kembali, dan Ulangi tetap konsisten.
 // Memakai hop, rock, KURA_X, PUNGGUNG_KURA, ATAS_BATU (adegan4.js) dan friendTo/placeFriend (adegan3.js).
 const TEPI_KIRI={x:236,feet:461},TEPI_KANAN={x:1730,feet:425}
-function kikoPut(x,feet,shade,rest='menangis'){
+function kikoPut(x,feet,shade,rest='tenang'){
  cancelAnimationFrame(anim);if(flying){drop(flying);flying=null}
  if(!kiko)kiko={s:.5,flip:false,seq:0}
  Object.assign(kiko,{x,feet,rest,standing:shade,walking:false})
@@ -13,6 +13,7 @@ function kikoPut(x,feet,shade,rest='menangis'){
 }
 // 5a tanpa batu (kura-kura tidak tampak berenang di atas batu); 5b tanpa kura-kura (cabang yang tidak dipilih).
 function riverStage(withRock=true,withTurtle=true){
+ if(solved.has('04-sungai'))standSign()
  if(withRock)element('batu',1256,470)
  if(withTurtle){friend('kurakura',KURA_X,600,.66,true);cast.kurakura.obj.el.classList.add('renang');turtleLook(true)}
 }
@@ -78,7 +79,7 @@ function zzz(level){
 function turtleSleep(level){turtleLook(!level);zzz(level)}
 SETUP['05a']=()=>{
  cueReset();riverStage(false)
- kikoPut(TEPI_KIRI.x,TEPI_KIRI.feet,true,'menangis');kikoDo('tatap',{hold:true})
+ kikoPut(TEPI_KIRI.x,TEPI_KIRI.feet,true);kikoDo('tatap',{hold:true})
 }
 REAKSI['05a']={
  0:()=>{
@@ -134,7 +135,7 @@ function hippo(show,rise,x=NIL.x){
 SETUP['05b']=()=>{
  cueReset();riverStage(true,false)
  friend('kudanil',NIL.x,NIL.feet,NIL.s);hippo(false)
- kikoPut(TEPI_KIRI.x,TEPI_KIRI.feet,true,'menangis');kikoDo('tatap',{hold:true})
+ kikoPut(TEPI_KIRI.x,TEPI_KIRI.feet,true);kikoDo('tatap',{hold:true})
 }
 // Batu bergoyang sebentar (tanda batu itu hidup) sebelum kalimat "Ternyata itu kuda nil!".
 function rockShake(){const b=document.querySelector('.batu');if(!b)return;b.classList.remove('goyah');void b.offsetWidth;b.classList.add('goyah')}

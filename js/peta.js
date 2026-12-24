@@ -4,7 +4,7 @@
 //   Hanya MAIN BARU yang menghapusnya, bersama poin dan lencana.
 // - Jalan yang dilalui pada permainan sekarang digambar sebagai jejak kaki Kiko.
 // - Cabang yang belum pernah dibuka abu-abu dengan tanda tanya.
-// - Simpul hewan yang sudah ditemui berwarna dan mendapat lencana bintang.
+// - Simpul hewan yang sudah ditemui berwarna; bintang menyala bila lencananya sudah didapat (lencana.js).
 // - Saat peta dibuka, kepala Kiko berjalan dari tempat sebelumnya ke tempat sekarang.
 const SIMPUL=[
  {kode:['01','02'],nama:'Hutan',gambar:'hutan.png',x:150,y:270},
@@ -49,9 +49,9 @@ function drawMap(){
   if(steps.has(key))return footprints(p,q)
   return '<line x1="'+p.x+'" y1="'+p.y+'" x2="'+q.x+'" y2="'+q.y+'" class="'+(open(p)&&open(q)?'pernah':'')+'"/>'
  }).join('')
- const badges=SIMPUL.filter(n=>n.hewan)
- $('lencana-peta').innerHTML=badges.map(n=>'<i class="'+(open(n)?'dapat':'')+'" title="'+n.nama+'"></i>').join('')
- $('lencana-peta').setAttribute('aria-label','Lencana '+badges.filter(open).length+' dari '+badges.length)
+ const animals=SIMPUL.filter(n=>n.hewan),won=n=>badges.has(n.kode[0])
+ $('lencana-peta').innerHTML=animals.map(n=>'<i class="'+(won(n)?'dapat':'')+'" title="'+n.nama+'"></i>').join('')
+ $('lencana-peta').setAttribute('aria-label','Lencana '+badges.size+' dari '+animals.length)
  // Simpul yang sudah terbuka bisa diketuk untuk pindah ke adegan itu; simpul lain terkunci.
  const nodes=SIMPUL.map(n=>{
   const code=[...n.kode].reverse().find(k=>seen.has(k)||opened.has(k))
@@ -59,7 +59,7 @@ function drawMap(){
   +(open(n)?' data-kode="'+code+'" aria-label="Ke '+n.nama+'"':' disabled aria-label="'+n.nama+' belum terbuka"')+'>'
   +'<span style="background-image:url('+root+n.gambar+')"></span><b>'+n.nama+'</b>'
   +(n.ibu?'<i style="background-image:url('+root+'kepala/ibu.webp)"></i>':'')
-  +(n.hewan&&open(n)?'<em class="bintang" aria-hidden="true"></em>':'')
+  +(n.hewan&&won(n)?'<em class="bintang" aria-hidden="true"></em>':'')
   +(open(n)?'':'<em class="tanya" aria-hidden="true">?</em>')+'</button>'
  }).join('')
  $('jalur').innerHTML='<svg viewBox="0 0 1460 540" aria-hidden="true"><defs><symbol id="tapak" viewBox="-12 -14 24 28" width="24" height="28" x="-12" y="-14">'

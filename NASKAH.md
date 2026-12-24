@@ -63,7 +63,7 @@ Kiko sendirian di hutan. Jejak besar mengarah ke kiri. Telinganya menoleh ke kan
 - Petunjuk 1 — Cari Ki, awal nama Kiko.
 - Petunjuk 2 — Sekarang, cari ko.
 - Baca bersama — Baca bersama: Kiko!
-- Pujian — Hore, Kiko berhenti menangis!
+- Hasil — Kiko jadi agak semangat.
 
 ## 03a · Sepatu siapa?
 
@@ -84,12 +84,13 @@ Jejak itu berakhir di kaki Bebek. Setiap kali Bebek mengangkat kaki, sepatu botn
 
 **Tujuan** → 04-sungai
 
-**Tantangan 2** — Pilih kata yang berbunyi “bot”.
+**Tantangan 2 (Pasang Bot)** — setelah kalimat “Satu bot hampir lepas!”: Ayo pasang! Cari kata bot.
 
-- Pilihan — bot / bak / bus
+- Pilihan — bot / bak / bus (letaknya diacak)
 - Kunci — bot
-- Pujian — Tepat, itu bot Bebek!
-- Coba lagi — Coba bunyikan bo lalu t.
+- Petunjuk — Coba bunyikan bo, lalu t.
+- Baca bersama — Baca bersama: bot!
+- Hasil — Bot Bebek terpasang lagi.
 
 ## 03b · Siapa yang mengeong?
 
@@ -110,12 +111,13 @@ Kiko mengintip ke balik daun. Bubu membuka paruh dan menirukan suara kucing lagi
 
 **Tujuan** → 04-sungai
 
-**Tantangan 2** — Pilih nama “Bubu”.
+**Tantangan 2 (Panggil Bubu)** — setelah kalimat “Bubu bisa meniru suara kucing.”: Ayo panggil nama Bubu!
 
-- Pilihan — Budi / Bibi / Bubu
+- Pilihan — Budi / Bibi / Bubu (letaknya diacak)
 - Kunci — Bubu
-- Pujian — Tepat, itu Bubu!
-- Coba lagi — Baca perlahan, Bu lalu bu.
+- Petunjuk — Baca perlahan, Bu lalu bu.
+- Baca bersama — Baca bersama: Bubu!
+- Hasil — Bubu menoleh ke Kiko.
 
 ## 04 · Di tepi sungai
 
@@ -136,12 +138,14 @@ Kiko memandang pepohonan di seberang sungai. Kura-kura mendekat. Sebuah batu bun
 - **Naik kura-kura** → 05a-kurakura
 - **Lompat di batu** → 05b-kudanil
 
-**Tantangan 3** — Pilih tulisan “tepi sungai”.
+**Tantangan 3 (Papan Arah)** — setelah kalimat “Aku harus menyeberang!”: Ayo susun: seberang sungai!
 
-- Pilihan — tepi hutan / tepi sungai / air sungai
-- Kunci — tepi sungai
-- Pujian — Benar, itu tepi sungai!
-- Coba lagi — Cari kata tepi dahulu.
+- Pilihan — seberang / sungai / hutan (letaknya diacak)
+- Kunci — seberang, lalu sungai
+- Petunjuk 1 — Cari kata seberang dahulu.
+- Petunjuk 2 — Sekarang, cari sungai.
+- Baca bersama — Baca bersama: seberang sungai!
+- Hasil — Kiko tahu arahnya.
 
 ## 05a · Gelembung dengkur
 
@@ -162,12 +166,13 @@ Kiko naik ke punggung Kura-kura. Sesaat sebelum tiba, Kura-kura tertidur. Tiap d
 
 **Tujuan** → 06-desa
 
-**Tantangan 4** — Apa yang terjadi di sungai?
+**Tantangan 4 (Gelembung)** — setelah kalimat “Dengkurnya jadi gelembung.”: Apa yang terjadi?
 
-- Pilihan — Kura-kura tertidur. / Kiko tertidur. / Kura-kura bersin.
+- Pilihan — Kura-kura tertidur. / Kiko tertidur. / Kura-kura bersin. (letaknya diacak)
 - Kunci — Kura-kura tertidur.
-- Pujian — Betul, Kura-kura tidur pulas!
-- Coba lagi — Baca lagi kalimat ketiga.
+- Petunjuk — Tiba-tiba, Kura-kura tertidur!
+- Baca bersama — Baca bersama: Kura-kura tertidur.
+- Hasil — kalimat cerita berikutnya, “Gelembung itu mendorong mereka.”
 
 ## 05b · Batu itu bersin!
 
@@ -188,12 +193,12 @@ Kiko melompat ke batu. Sepasang mata terbuka. Kuda Nil bersin dan melontarkan Ki
 
 **Tujuan** → 06-desa
 
-**Tantangan 4** — Apa yang terjadi di sungai?
+**Tantangan 4 (Tebak Kejadian)** — setelah kalimat “Hidung kuda nil bergerak.”: Apa yang akan terjadi?
 
-- Pilihan — Kiko bersin. / Kuda nil tertidur. / Kuda nil bersin.
+- Pilihan — Kuda nil bersin. / Kuda nil tertidur. / Kiko bersin. (letaknya diacak)
 - Kunci — Kuda nil bersin.
-- Pujian — Benar, kuda nil bersin!
-- Coba lagi — Baca lagi kalimat kelima.
+- Petunjuk — Hidung kuda nil bergerak.
+- Hasil — kalimat cerita berikutnya, “Kuda nil bersin.”, dibaca bersama.
 
 ## 06 · Kiko pulang
 

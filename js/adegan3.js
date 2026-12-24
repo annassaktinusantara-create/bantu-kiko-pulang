@@ -33,7 +33,7 @@ function bebekIn(seconds=0){
  if(c.x!==BEBEK_X)friendTo('bebek',BEBEK_X,seconds)
 }
 // "Satu bot hampir lepas": Bebek diam (frame 0 tanpa bot depan), bot depan terpisah merosot
-// dan bergoyang sampai telapak kaki terlihat, lalu terpasang lagi. Potongan dibuat oleh
+// dan bergoyang sampai telapak kaki terlihat, lalu tertahan sampai anak menemukan kata "bot" (bootFix). Potongan dibuat oleh
 // dokumentasi/kerja/bot-bebek.py; letak bot di sel 414x612 adalah (208, 432).
 const KAKI='<svg class="kaki" viewBox="-4 -4 78 34"><path d="M0 10Q10 0 30 4L70 14Q60 26 40 24L8 22Q-2 18 0 10Z" fill="#f7a440" stroke="#4a2a12" stroke-width="4" stroke-linejoin="round"/></svg>'
 function bootSlip(){
@@ -43,7 +43,12 @@ function bootSlip(){
  box.style.height=m.h*z+'px';box.style.setProperty('--z',z);if(c.flip)box.style.transform='scaleX(-1)'
  box.innerHTML='<img src="'+root+'bebek-satu-bot.webp" alt="">'+KAKI+'<img class="bot" src="'+root+'bot.webp" alt="">'
  c.obj.el.style.visibility='hidden'
- box.querySelector('.bot').onanimationend=bootBack
+}
+// Bot didorong masuk lagi, lalu Bebek kembali memakai gambar geraknya.
+function bootFix(){
+ const box=document.querySelector('.bebek-diam');if(!box)return
+ box.classList.add('pasang')
+ box.querySelector('.bot').onanimationend=()=>{if(box.isConnected){bootBack();sfx('mendarat',.5)}}
 }
 function bootBack(){
  document.querySelector('.bebek-diam')?.remove()
@@ -53,7 +58,7 @@ function bebekPoint(){bebekIn();friendFace('bebek',false);point(1450,400)}
 SETUP['03a']=()=>{
  for(let i=0;i<5;i++){const f=element('jejak tampak',900+i*200,600+(i%2)*40,110);f.innerHTML=svg('jejak');f.style.animationDelay=(i*.25)+'s'}
  friend('bebek',2250,668,.86,true)
- kikoEnter(-200,680,680,.81,3)
+ kikoEnter(-200,680,680,.81,3,'tenang')
 }
 REAKSI['03a']={
  0:bebekAway,
@@ -63,7 +68,7 @@ REAKSI['03a']={
  4:()=>{bebekIn();wobble('bebek',false)},
  5:()=>{bebekIn();bootSlip();sfx('swoosh',.35);kikoDo('kaget')},
  6:()=>{bebekIn();kikoDo('dengar')},
- 7:()=>{bebekPoint();kikoDo('tertawa')}
+ 7:()=>{bebekPoint();kikoDo('tenang')}
 }
 
 // 3b: Kiko mengintip dari balik semak kiri; Bubu bersembunyi di semak kanan lalu melompat keluar.
@@ -89,7 +94,7 @@ function shakeBush(){
 }
 SETUP['03b']=()=>{
  friend('bubu',1640,660,.8);friendShow('bubu',false)
- kiko={x:420,feet:699,s:.84,flip:false,rest:'menangis',seq:0}
+ kiko={x:420,feet:699,s:.84,flip:false,rest:'tenang',seq:0}
  kiko.shade=element('bayang',420,699,250);peek()
  element('semak depan besar',20,360,800)
  element('semak depan kanan',1420,436,440)
@@ -99,8 +104,8 @@ REAKSI['03b']={
  1:()=>{bubuAway();kikoWalkTo(KIKO_3B)},
  2:()=>{bubuAway();kikoAt(KIKO_3B);shakeBush();meow();kikoDo('kaget')},
  3:()=>{kikoAt(KIKO_3B);bubuIn(true);kikoDo('kaget')},
- 4:()=>{kikoAt(KIKO_3B);bubuIn();meow();kikoDo('tertawa')},
+ 4:()=>{kikoAt(KIKO_3B);bubuIn();meow();kikoDo('tenang')},
  5:()=>{kikoAt(KIKO_3B);bubuIn();kikoDo('dengar')},
  6:()=>{kikoAt(KIKO_3B);bubuPoint();kikoDo('dengar')},
- 7:()=>{kikoAt(KIKO_3B);bubuPoint();kikoDo('tertawa')}
+ 7:()=>{kikoAt(KIKO_3B);bubuPoint();kikoDo('tenang')}
 }

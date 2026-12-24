@@ -110,6 +110,7 @@ window.STORY = {
       "tantangan": {
         "tingkat": 1,
         "jenis": "susun",
+        "setelah": "pilihan",
         "perintah": {
           "teks": "Ayo susun nama Kiko!",
           "sukuKata": "A·yo su·sun na·ma Ki·ko!"
@@ -138,8 +139,8 @@ window.STORY = {
           "sukuKata": "Ba·ca ber·sa·ma: Ki·ko!"
         },
         "pujian": {
-          "teks": "Hore, Kiko berhenti menangis!",
-          "sukuKata": "Ho·re, Ki·ko ber·hen·ti me·na·ngis!"
+          "teks": "Kiko jadi agak semangat.",
+          "sukuKata": "Ki·ko ja·di a·gak se·ma·ngat."
         }
       }
     },
@@ -183,18 +184,37 @@ window.STORY = {
         }
       ],
       "narator": "Kiko mengikuti jejak itu. Tapi, kok ada sepatu? Rupanya itu jejak Bebek! Bebek memakai sepatu bot. Bot itu terlalu besar. Satu bot hampir lepas! “Bebek, kamu melihat Ibuku?” Bebek menunjuk ke sungai.",
-      "pujian": "Tepat, itu bot Bebek!",
-      "cobaLagi": "Coba bunyikan bo lalu t.",
       "berikutnya": "04-sungai",
       "tantangan": {
         "tingkat": 2,
-        "perintah": "Pilih kata yang berbunyi “bot”.",
+        "jenis": "pilih",
+        "setelah": 5,
+        "perintah": {
+          "teks": "Ayo pasang! Cari kata bot.",
+          "sukuKata": "A·yo pa·sang! Ca·ri ka·ta bot."
+        },
         "opsi": [
           "bot",
           "bak",
           "bus"
         ],
-        "jawaban": "bot"
+        "jawaban": [
+          "bot"
+        ],
+        "petunjuk": [
+          {
+            "teks": "Coba bunyikan bo, lalu t.",
+            "sukuKata": "Co·ba bu·nyi·kan bo, la·lu t."
+          }
+        ],
+        "baca": {
+          "teks": "Baca bersama: bot!",
+          "sukuKata": "Ba·ca ber·sa·ma: bot!"
+        },
+        "pujian": {
+          "teks": "Bot Bebek terpasang lagi.",
+          "sukuKata": "Bot Be·bek ter·pa·sang la·gi."
+        }
       }
     },
     "03b-bubu": {
@@ -237,18 +257,37 @@ window.STORY = {
         }
       ],
       "narator": "Kiko mengintip dari balik daun. “Ibu, aku di sini!” “Meong, meong!” Eh, itu Bubu si Burung! Bubu bisa meniru suara kucing. “Bubu, kamu melihat Ibuku?” Bubu menunjuk dengan sayapnya. “Ke sungai, Kiko!”",
-      "pujian": "Tepat, itu Bubu!",
-      "cobaLagi": "Baca perlahan, Bu lalu bu.",
       "berikutnya": "04-sungai",
       "tantangan": {
         "tingkat": 2,
-        "perintah": "Pilih nama “Bubu”.",
+        "jenis": "pilih",
+        "setelah": 4,
+        "perintah": {
+          "teks": "Ayo panggil nama Bubu!",
+          "sukuKata": "A·yo pang·gil na·ma Bu·bu!"
+        },
         "opsi": [
           "Budi",
           "Bibi",
           "Bubu"
         ],
-        "jawaban": "Bubu"
+        "jawaban": [
+          "Bubu"
+        ],
+        "petunjuk": [
+          {
+            "teks": "Baca perlahan, Bu lalu bu.",
+            "sukuKata": "Ba·ca per·la·han, Bu la·lu bu."
+          }
+        ],
+        "baca": {
+          "teks": "Baca bersama: Bubu!",
+          "sukuKata": "Ba·ca ber·sa·ma: Bu·bu!"
+        },
+        "pujian": {
+          "teks": "Bubu menoleh ke Kiko.",
+          "sukuKata": "Bu·bu me·no·leh ke Ki·ko."
+        }
       }
     },
     "04-sungai": {
@@ -287,21 +326,45 @@ window.STORY = {
         }
       ],
       "narator": "Kiko tiba di tepi sungai. Di seberang ada bukit. “Aku harus menyeberang!” “Mungkin Ibu sudah pulang.” Seekor kura-kura mendekat. Ada juga batu bundar. “Aku lewat mana, ya?”",
-      "pujian": "Benar, itu tepi sungai!",
-      "cobaLagi": "Cari kata tepi dahulu.",
       "pilihan": {
         "Naik kura-kura": "05a-kurakura",
         "Lompat di batu": "05b-kudanil"
       },
       "tantangan": {
         "tingkat": 3,
-        "perintah": "Pilih tulisan “tepi sungai”.",
+        "jenis": "frasa",
+        "setelah": 2,
+        "perintah": {
+          "teks": "Ayo susun: seberang sungai!",
+          "sukuKata": "A·yo su·sun: se·be·rang su·ngai!"
+        },
         "opsi": [
-          "tepi hutan",
-          "tepi sungai",
-          "air sungai"
+          "seberang",
+          "sungai",
+          "hutan"
         ],
-        "jawaban": "tepi sungai"
+        "jawaban": [
+          "seberang",
+          "sungai"
+        ],
+        "petunjuk": [
+          {
+            "teks": "Cari kata seberang dahulu.",
+            "sukuKata": "Ca·ri ka·ta se·be·rang da·hu·lu."
+          },
+          {
+            "teks": "Sekarang, cari sungai.",
+            "sukuKata": "Se·ka·rang, ca·ri su·ngai."
+          }
+        ],
+        "baca": {
+          "teks": "Baca bersama: seberang sungai!",
+          "sukuKata": "Ba·ca ber·sa·ma: se·be·rang su·ngai!"
+        },
+        "pujian": {
+          "teks": "Kiko tahu arahnya.",
+          "sukuKata": "Ki·ko ta·hu a·rah·nya."
+        }
       }
     },
     "05a-kurakura": {
@@ -344,18 +407,33 @@ window.STORY = {
         }
       ],
       "narator": "Kiko naik ke punggung Kura-kura. Mereka hampir sampai. Tiba-tiba, Kura-kura tertidur! “Kok malah tidur?” Dengkurnya jadi gelembung. Gelembung itu mendorong mereka. Akhirnya mereka sampai di tepi. “Ibu, aku datang!”",
-      "pujian": "Betul, Kura-kura tidur pulas!",
-      "cobaLagi": "Baca lagi kalimat ketiga.",
       "berikutnya": "06-desa",
       "tantangan": {
         "tingkat": 4,
-        "perintah": "Apa yang terjadi di sungai?",
+        "jenis": "kalimat",
+        "setelah": 4,
+        "perintah": {
+          "teks": "Apa yang terjadi?",
+          "sukuKata": "A·pa yang ter·ja·di?"
+        },
         "opsi": [
           "Kura-kura tertidur.",
           "Kiko tertidur.",
           "Kura-kura bersin."
         ],
-        "jawaban": "Kura-kura tertidur."
+        "jawaban": [
+          "Kura-kura tertidur."
+        ],
+        "petunjuk": [
+          {
+            "teks": "Tiba-tiba, Kura-kura tertidur!",
+            "sukuKata": "Ti·ba-ti·ba, Ku·ra-ku·ra ter·ti·dur!"
+          }
+        ],
+        "baca": {
+          "teks": "Baca bersama: Kura-kura tertidur.",
+          "sukuKata": "Ba·ca ber·sa·ma: Ku·ra-ku·ra ter·ti·dur."
+        }
       }
     },
     "05b-kudanil": {
@@ -398,18 +476,29 @@ window.STORY = {
         }
       ],
       "narator": "Kiko melompat ke atas batu. Lho, batu itu berkedip! Ternyata itu kuda nil! Hidung kuda nil bergerak. Kuda nil bersin. Kiko terlempar ke seberang! Untung ada rumput empuk. “Hore, aku sampai di seberang!”",
-      "pujian": "Benar, kuda nil bersin!",
-      "cobaLagi": "Baca lagi kalimat kelima.",
       "berikutnya": "06-desa",
       "tantangan": {
         "tingkat": 4,
-        "perintah": "Apa yang terjadi di sungai?",
+        "jenis": "kalimat",
+        "setelah": 3,
+        "perintah": {
+          "teks": "Apa yang akan terjadi?",
+          "sukuKata": "A·pa yang a·kan ter·ja·di?"
+        },
         "opsi": [
-          "Kiko bersin.",
+          "Kuda nil bersin.",
           "Kuda nil tertidur.",
+          "Kiko bersin."
+        ],
+        "jawaban": [
           "Kuda nil bersin."
         ],
-        "jawaban": "Kuda nil bersin."
+        "petunjuk": [
+          {
+            "teks": "Hidung kuda nil bergerak.",
+            "sukuKata": "Hi·dung ku·da nil ber·ge·rak."
+          }
+        ]
       }
     },
     "06-desa": {
