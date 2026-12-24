@@ -29,7 +29,8 @@ const offset={hutan:280,sungai:280,desa:238}
 const LATAR={'03a':'hutan-jalan','03b':'hutan-jalan'}
 function placeOf(id){const c=id.split('-')[0];return c==='06'?'desa':/^(04|05)/.test(c)?'sungai':'hutan'}
 function resize(){
- const scale=Math.min(innerWidth/1920,innerHeight/1080)
+ // clientWidth, bukan innerWidth: di HP innerWidth ikut membesar oleh panggung yang belum diperkecil.
+ const page=document.documentElement,scale=Math.min(page.clientWidth/1920,page.clientHeight/1080)
  stage.style.transform='translate(-50%, -50%) scale('+scale+')'
  stage.style.setProperty('--skala',Math.min(1,scale))
 }

@@ -124,7 +124,7 @@ function win(g){
  const finish=()=>{
   if(kiko&&!kiko.walking)MAIN[code].hasil?.()
   reward()
-  if(t.pujian)say(g,t.pujian,code+'-pujian',close,700)
+  if(t.pujian)say(g,t.pujian,code+'-pujian',close,1200)
   else{g.say=close;later(close,2000)}
  }
  if(t.baca)say(g,t.baca,code+'-baca',finish)

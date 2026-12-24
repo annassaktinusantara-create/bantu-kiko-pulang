@@ -162,7 +162,7 @@ $('mundur').onclick=()=>{
 // Ulangi memutar ulang kalimat beserta gerak Kiko pada kalimat itu.
 $('ulangi').onclick=()=>game?game.say():showLine()
 $('lanjut').onclick=()=>{stop();if(game)skipGame();else next()}
-$('baru').onclick=()=>{stop();$('konfirmasi').showModal()}
+$('baru').onclick=()=>{stop();askReset('Mulai dari awal?','MAIN BARU')}
 $('batal').onclick=()=>{$('konfirmasi').close();resume()}
 $('mulai').onclick=()=>{$('konfirmasi').close();forgetPlaces();forgetBadges();clearProgress();resetSolved();trail=[];id=STORY.awal;line=0;leaving=false;showScene()}
 $('layar').onclick=$('layar-menu').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{notice('Layar penuh tidak tersedia.')}}

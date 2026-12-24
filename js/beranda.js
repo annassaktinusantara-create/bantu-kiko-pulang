@@ -37,6 +37,7 @@ const INFO={
 function openInfo(kind){
  const [title,html]=INFO[kind]()
  $('judul-info').textContent=title;$('isi-info').innerHTML=html
+ $('perbarui').hidden=$('hapus-data').hidden=kind!=='tentang'
  closeSound();infoBoard.showModal()
 }
 for(const b of document.querySelectorAll('[data-info]'))b.onclick=()=>openInfo(b.dataset.info)

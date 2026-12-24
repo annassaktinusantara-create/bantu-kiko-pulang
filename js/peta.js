@@ -81,11 +81,12 @@ let jumping=false
 function jump(code){
  const at=trail.findIndex(([s])=>codeOf(s)===code)
  if(at>=0)trail=trail.slice(0,at)
- jumping=true;$('peta').close();jumping=false
+ jumping=true;$('peta').close()
  const start=()=>{stop();leaving=false;id=Object.keys(scenes).find(k=>codeOf(k)===code);line=0;showScene()}
  if(id===STORY.awal)enterStory(start);else start()
 }
 $('jalur').onclick=e=>{const b=e.target.closest('button[data-kode]');if(b)jump(b.dataset.kode)}
 $('buka-peta').onclick=()=>{stop();drawMap();$('peta').showModal()}
 $('tutup-peta').onclick=()=>$('peta').close()
-$('peta').onclose=()=>{if(!jumping)resume()}
+// Peristiwa close datang terlambat, jadi penanda jumping baru dibersihkan di sini.
+$('peta').onclose=()=>{if(jumping)jumping=false;else resume()}

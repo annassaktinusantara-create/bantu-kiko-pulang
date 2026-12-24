@@ -53,6 +53,12 @@
 .kosong { font-style: normal; color: #a5814f; border-bottom: 5px dashed #c9ad86; }
 #info .kredit { margin: 0; font-size: 34px; color: #7a5a3c; }
 
+.beranda #pesan { top: 440px; bottom: auto; }
+.tombol-info { justify-content: center; }
+#hapus-data { color: #7a1f0f; }
+#konfirmasi div { justify-content: center; }
+#konfirmasi p { margin: -20px 0 44px; font-size: 44px; }
+
 @keyframes isak { 50% { transform: translateY(5px) scale(1.012, .988); } }
 @keyframes tetes { 0% { opacity: 0; scale: .3; } 18% { opacity: 1; scale: 1; translate: 0 0; } 80% { opacity: 1; } 100% { opacity: 0; translate: 0 190px; } }
 @keyframes ajak { 50% { rotate: -2deg; translate: 0 -8px; } }
