@@ -151,10 +151,11 @@ function hippoInhale(){noseTwitch(true,true);cast.kudanil?.obj.el.classList.add(
 // Kiko terlempar dari punggung kuda nil ke rumput tepi kanan.
 function throwKiko(){
  kikoPut(PUNGGUNG_NIL.x,PUNGGUNG_NIL.feet,false);friendTo('kudanil',NIL_MUNDUR,.8)
- fly(PUNGGUNG_NIL.x,PUNGGUNG_NIL.feet,TEPI_KANAN.x,TEPI_KANAN.feet,.5,1.3,()=>{kikoPut(TEPI_KANAN.x,TEPI_KANAN.feet,true,'tertawa');kikoDo('kaget',{done:()=>kikoDo('tertawa')})})
+ fly(PUNGGUNG_NIL.x,PUNGGUNG_NIL.feet,TEPI_KANAN.x,TEPI_KANAN.feet,.5,1.3,()=>{kikoPut(TEPI_KANAN.x,TEPI_KANAN.feet,true,'tertawa');kikoDo('kaget',{done:()=>{kikoDo('tertawa');sfx('tawa',.45)}})})
 }
 // Frame 26 lembar "bersin" (12 fps) adalah saat semburan bersin.
-const SAAT_BERSIN=26/12*1000
+// Bunyinya mulai sedikit lebih awal, sama seperti di video asli (detik 5,55; lembar mulai detik 3,5).
+const SAAT_BERSIN=26/12*1000,BUNYI_BERSIN=2000
 REAKSI['05b']={
  // Setelah Kiko mendarat, batu berkedip sekali sebagai penanda kalimat berikutnya.
  0:()=>{cueReset();hippo(false);rockEyes(false);kikoPut(TEPI_KIRI.x,TEPI_KIRI.feet,true)
@@ -162,10 +163,11 @@ REAKSI['05b']={
  1:()=>{cueReset();hippo(false);rockEyes(true);kikoPut(ATAS_BATU.x,ATAS_BATU.feet,false,'tatap');kikoDo('kaget',{done:()=>kikoDo('tatap',{hold:true})});cueAfter(2000,rockShake)},
  2:()=>{cueReset();hippo(true,true);kikoPut(PUNGGUNG_NIL.x,PUNGGUNG_NIL.feet,false);kikoDo('kaget',{done:()=>kikoDo('tatap',{hold:true})});kiko.obj.el.classList.add('timbul-nil');cueAfter(1800,()=>noseTwitch(true))},
  // "Hidung kuda nil bergerak": hidung berkedut, lalu di akhir kalimat kuda nil menarik napas (sebelum "bersin").
- 3:()=>{cueReset();hippo(true);kikoPut(PUNGGUNG_NIL.x,PUNGGUNG_NIL.feet,false);kikoDo('dengar',{hold:true});noseTwitch(true);cueAfter(2000,hippoInhale)},
+ 3:()=>{cueReset();hippo(true);kikoPut(PUNGGUNG_NIL.x,PUNGGUNG_NIL.feet,false);kikoDo('dengar',{hold:true});noseTwitch(true);sfx('endus',.5);cueAfter(2000,hippoInhale)},
  // "Kuda nil bersin": semburan bersin langsung melempar Kiko (sebelum kalimat "Kiko terlempar").
  4:()=>{cueReset();hippo(true);kikoPut(PUNGGUNG_NIL.x,PUNGGUNG_NIL.feet,false);kikoDo('kaget',{hold:true})
   const c=cast.kudanil;drop(c.obj);c.obj=sprite('bersin',c.x,c.feet,c.s,c.flip,()=>hippo(true,false,NIL_MUNDUR));c.obj.el.classList.add('renang')
+  cueAfter(BUNYI_BERSIN,()=>sfx('bersin',.8))
   cueAfter(SAAT_BERSIN,()=>{sfx('swoosh',.4);throwKiko()})},
  // Jika Kiko sudah mendarat karena bersin, ia hanya kaget lalu tertawa; jika kalimat dibuka langsung, lemparan diulang.
  5:()=>{cueReset()

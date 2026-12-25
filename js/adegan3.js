@@ -30,7 +30,7 @@ function bebekAway(){unpoint();friendFace('bebek',true);friendTo('bebek',2250)}
 function bebekIn(seconds=0){
  const c=cast.bebek;if(!c)return
  unpoint();bootBack();friendFace('bebek',true)
- if(c.x!==BEBEK_X)friendTo('bebek',BEBEK_X,seconds)
+ if(c.x!==BEBEK_X){friendTo('bebek',BEBEK_X,seconds);if(seconds)sfx('langkah-bot',.5)}
 }
 // "Satu bot hampir lepas": Bebek diam (frame 0 tanpa bot depan), bot depan terpisah merosot
 // dan bergoyang sampai telapak kaki terlihat, lalu tertahan sampai anak menemukan kata "bot" (bootFix). Potongan dibuat oleh

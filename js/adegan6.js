@@ -67,7 +67,7 @@ REAKSI['06']={
  // "Tulisannya Dicari Kiko": Kiko menatap poster.
  2:()=>{cueReset();line6(2,'tatap',()=>ibuAt(5,DIAM+.05,6.5,DIAM));kikoDo('tatap',{hold:true})},
  // "Kok kumisku miring, Bu?": Kiko bertanya, lalu mulai terkikik sebelum kalimat "Kiko pun tertawa".
- 3:()=>{cueReset();line6(3,'dengar',()=>ibuAt(5,DIAM+.05,6.5,DIAM));kikoDo('dengar');cueAfter(2300,()=>{if(kiko&&!kiko.walking){kiko.rest='tertawa';kikoDo('tertawa')}})},
+ 3:()=>{cueReset();line6(3,'dengar',()=>ibuAt(5,DIAM+.05,6.5,DIAM));kikoDo('dengar');cueAfter(2300,()=>{if(kiko&&!kiko.walking){kiko.rest='tertawa';kikoDo('tertawa');sfx('tawa',.5)}})},
  // "Kiko pun tertawa": tawa dari kalimat 3 berlanjut tanpa mulai ulang; Ibu menoleh mencari suara tawa, lalu diam.
  4:()=>{cueReset();line6(4,'tertawa',()=>ibuAt(5,TOLEH+.05,DIAM,DIAM));kikoDo('tertawa');if(VIDEO_IBU)cueAfter(2000,()=>ibuPlay(null,TOLEH))},
  // "Ibu, aku di sini!": Kiko berlari ke Ibu; begitu sampai, Kiko video menggantikannya dan pelukan dimulai
