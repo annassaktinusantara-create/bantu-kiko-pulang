@@ -235,7 +235,6 @@ function rustle(sound){
 // Reaksi tokoh menurut kalimat yang sedang dibaca.
 const REAKSI={
  '01':{
-  1:()=>{kikoDo('menangis');sfx('tangis',.45)},
   2:()=>{memory();kiko.flip=false;kikoDo('menoleh',{hold:true})},
   3:()=>{kiko.flip=true;kikoDo('menoleh')},
   4:()=>{kiko.flip=false;kikoDo('menoleh')},
